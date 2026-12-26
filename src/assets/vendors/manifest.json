@@ -1,0 +1,1488 @@
+{
+  "version": 1,
+  "icons": {
+    "universal-audio": {
+      "status": "collected",
+      "file": "universal-audio.png",
+      "sourcePage": "https://www.uaudio.com/",
+      "sourceUrl": "https://www.uaudio.com/cdn/shop/files/ua_favicon.png?crop=center&height=180&v=1718641802&width=180",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "waves-audio": {
+      "status": "collected",
+      "file": "waves-audio.png",
+      "sourcePage": "https://www.waves.com/",
+      "sourceUrl": "https://media.wavescdn.com/images/favicons/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "fabfilter": {
+      "status": "collected",
+      "file": "fabfilter.png",
+      "sourcePage": "https://www.fabfilter.com/",
+      "sourceUrl": "https://www.fabfilter.com/static/img/favicon/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "softube": {
+      "status": "collected",
+      "file": "softube.png",
+      "sourcePage": "https://www.softube.com/",
+      "sourceUrl": "https://cdn.softube.com/storage/532DFC96DB4BB2F729A83AD6C60B174397C194C87EFF533BB8F771C866A8E4C2/6d45f1df5a664e2290337d849716a1ce/180-180-1-png.Png/media/f379ef2e773149a3aa71c7189f5da74a/softube-favicon-192x192.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "plugin-alliance": {
+      "status": "collected",
+      "file": "plugin-alliance.png",
+      "sourcePage": "https://www.plugin-alliance.com/",
+      "sourceUrl": "https://www.plugin-alliance.com/cdn/shop/files/favicon-32x32_964d01d4-f548-42f2-9f23-d67734b60fdc.png?crop=center&height=32&v=1753801132&width=32",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "brainworx": {
+      "status": "collected",
+      "file": "brainworx.svg",
+      "sourcePage": "https://www.plugin-alliance.com/collections/brainworx",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0915/1276/6728/files/brainworx_logo.svg",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon",
+      "background": "dark"
+    },
+    "solid-state-logic": {
+      "status": "collected",
+      "file": "solid-state-logic.png",
+      "sourcePage": "https://www.solidstatelogic.com/",
+      "sourceUrl": "https://www.solidstatelogic.com/assets/template/images/favicons/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "izotope": {
+      "status": "collected",
+      "file": "izotope.svg",
+      "sourcePage": "https://izotope.com/",
+      "sourceUrl": "https://izotope.com/cdn/shop/files/iZotope-favicon.svg?crop=center&height=32&v=1785357297&width=32",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "slate-digital": {
+      "status": "collected",
+      "file": "slate-digital.png",
+      "sourcePage": "https://slatedigital.com/",
+      "sourceUrl": "https://slatedigital.com/wp-content/smush-webp/2025/02/cropped-Untitled-design-180x180.jpg.webp",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "acustica-audio": {
+      "status": "collected",
+      "file": "acustica-audio.png",
+      "sourcePage": "https://www.acustica-audio.com/",
+      "sourceUrl": "https://www.acustica-audio.com/icons/apple-icon-180x180.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "sonnox": {
+      "status": "collected",
+      "file": "sonnox.png",
+      "sourcePage": "https://sonnox.com/",
+      "sourceUrl": "https://cdn11.bigcommerce.com/s-8pfrvbtcba/product_images/Favicon2.png?t&",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "mcdsp": {
+      "status": "collected",
+      "file": "mcdsp.png",
+      "sourcePage": "https://mcdsp.com/",
+      "sourceUrl": "https://mcdsp.com/wp-content/uploads/2019/08/McDSP-Favicon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "psp-audioware": {
+      "status": "collected",
+      "file": "psp-audioware.png",
+      "sourcePage": "https://www.pspaudioware.com/",
+      "sourceUrl": "https://www.pspaudioware.com/assets/seo/psp-favicon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "tokyo-dawn-labs": {
+      "status": "collected",
+      "file": "tokyo-dawn-labs.png",
+      "sourcePage": "https://www.tokyodawn.net/",
+      "sourceUrl": "https://www.tokyodawn.net/img/tokyodawnrecords_logo_192.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "dmg-audio": {
+      "status": "collected",
+      "file": "dmg-audio.png",
+      "sourcePage": "https://www.dmgaudio.com/",
+      "sourceUrl": "https://www.dmgaudio.com/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "tone-projects": {
+      "status": "collected",
+      "file": "tone-projects.png",
+      "sourcePage": "https://www.toneprojects.com/",
+      "sourceUrl": "https://www.toneprojects.com/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "pulsar-audio": {
+      "status": "collected",
+      "file": "pulsar-audio.png",
+      "sourcePage": "https://pulsar.audio/",
+      "sourceUrl": "https://pulsar.audio/wp-content/uploads/2019/03/cropped-pulsar_512x512-1-180x180.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "black-rooster-audio": {
+      "status": "collected",
+      "file": "black-rooster-audio.png",
+      "sourcePage": "https://blackroosteraudio.com/en/",
+      "sourceUrl": "https://blackroosteraudio.com/favicon/apple-icon-57x57.webp",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "overloud": {
+      "status": "collected",
+      "file": "overloud.png",
+      "sourcePage": "https://www.overloud.com/",
+      "sourceUrl": "https://www.overloud.com/sites/almateq/themes/almateq/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "ik-multimedia": {
+      "status": "collected",
+      "file": "ik-multimedia.png",
+      "sourcePage": "https://ikmultimedia.com/",
+      "sourceUrl": "https://ikmultimedia.com/cdn/shop/files/Screenshot_2026-05-25_121444-removebg-preview.png?v=1780481940&width=96",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "hofa-plugins": {
+      "status": "collected",
+      "file": "hofa-plugins.svg",
+      "sourcePage": "https://hofa-plugins.de/",
+      "sourceUrl": "https://cdn.hofa-plugins.de/wp-content/uploads/sites/8/2025/01/favicon.svg",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "maat": {
+      "status": "collected",
+      "file": "maat.png",
+      "sourcePage": "https://www.maat.digital/",
+      "sourceUrl": "https://www.maat.digital/assets/images/favicons/apple-touch-icon-24c0ad7b.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "nugen-audio": {
+      "status": "collected",
+      "file": "nugen-audio.png",
+      "sourcePage": "https://nugenaudio.com/",
+      "sourceUrl": "https://www.nugenaudio.com/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "flux": {
+      "status": "collected",
+      "file": "flux.png",
+      "sourcePage": "https://www.flux.audio/",
+      "sourceUrl": "https://www.flux.audio/wp-content/uploads/2017/08/132.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "aom": {
+      "status": "collected",
+      "file": "aom.svg",
+      "sourcePage": "https://aom-factory.jp/",
+      "sourceUrl": "https://aom-factory.jp/assets/img/logo.svg",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon",
+      "background": "dark"
+    },
+    "tbproaudio": {
+      "status": "collected",
+      "file": "tbproaudio.png",
+      "sourcePage": "https://www.tbproaudio.de/",
+      "sourceUrl": "https://www.tbproaudio.de/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "toneboosters": {
+      "status": "collected",
+      "file": "toneboosters.png",
+      "sourcePage": "https://www.toneboosters.com/",
+      "sourceUrl": "https://www.toneboosters.com/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "voxengo": {
+      "status": "collected",
+      "file": "voxengo.png",
+      "sourcePage": "https://www.voxengo.com/",
+      "sourceUrl": "https://www.voxengo.com/cdn/img/03/03k7fbsag-precomposed.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "meldaproduction": {
+      "status": "collected",
+      "file": "meldaproduction.svg",
+      "sourcePage": "https://www.meldaproduction.com/",
+      "sourceUrl": "https://www.meldaproduction.com/images/assets/meldaproduction-logo-hinted-224x46.svg",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon",
+      "background": "dark"
+    },
+    "ddmf": {
+      "status": "collected",
+      "file": "ddmf.png",
+      "sourcePage": "https://ddmf.eu/",
+      "sourceUrl": "https://ddmf.eu/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "sonimus": {
+      "status": "collected",
+      "file": "sonimus.png",
+      "sourcePage": "https://sonimus.com/",
+      "sourceUrl": "https://mltybuluqqy2.i.optimole.com/cb:wWRP.1093/w:180/h:180/q:mauto/f:best/https://sonimus.com/files/2022/04/cropped-SonimusLogo@.jpg",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "analog-obsession": {
+      "status": "collected",
+      "file": "analog-obsession.png",
+      "sourcePage": "https://www.patreon.com/analogobsession",
+      "checkedAt": "2026-12-23",
+      "kind": "local-bundle-artwork",
+      "background": "dark",
+      "localSource": {
+        "bundleName": "BUSTERse.component",
+        "bundleIdentifier": "com.AnalogObsession.audiounit.BUSTERse",
+        "resource": "Contents/Resources/OVER@2x.png",
+        "extraction": "Lower red publisher wordmark from a two-state 354×68 PNG sprite; crop x=0 y=34 width=354 height=34, resize longest edge to 128px"
+      }
+    },
+    "kiive-audio": {
+      "status": "collected",
+      "file": "kiive-audio.png",
+      "sourcePage": "https://www.kiiveaudio.com/",
+      "sourceUrl": "https://www.kiiveaudio.com/cdn/shop/files/kiive_fav.png?v=1696228429&width=180",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "lindell-audio": {
+      "status": "collected",
+      "file": "lindell-audio.png",
+      "sourcePage": "https://www.lindellaudio.se/",
+      "sourceUrl": "https://static.loopia.se/responsive/images/iOS-57.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "vertigo-sound": {
+      "status": "collected",
+      "file": "vertigo-sound.png",
+      "sourcePage": "https://www.vertigosound.com/",
+      "sourceUrl": "https://www.vertigosound.com/images/apple-icon-57x57.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "spl": {
+      "status": "collected",
+      "file": "spl.png",
+      "sourcePage": "https://spl.audio/de/",
+      "sourceUrl": "https://spl.audio/wp-content/uploads/favicon-96x96.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "elysia": {
+      "status": "collected",
+      "file": "elysia.png",
+      "sourcePage": "https://www.elysia.com/",
+      "sourceUrl": "https://www.elysia.com/wp-content/uploads/2022/11/elysia-Favicon-made-in-germany-300x300.webp",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "bettermaker": {
+      "status": "collected",
+      "file": "bettermaker.png",
+      "sourcePage": "https://bettermaker.eu/",
+      "sourceUrl": "https://bettermaker.eu/environment/cache/images/storefrontImages_7de04621-dd86-4e1f-bfdf-cc2cc31443db_0_0.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "dangerous-music": {
+      "status": "collected",
+      "file": "dangerous-music.png",
+      "sourcePage": "https://www.dangerousmusic.com/",
+      "sourceUrl": "https://images.squarespace-cdn.com/content/v1/5e15d4fba20f9d0f914ce7aa/c90c1287-80be-4a66-956b-07d2a97761ee/DMG+Logo+%C2%AE.png?format=1500w",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "kazrog": {
+      "status": "collected",
+      "file": "kazrog.png",
+      "sourcePage": "https://kazrog.com/",
+      "sourceUrl": "https://kazrog.com/cdn/shop/files/Bluesky_Logo_40x40.png?v=1731985187",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon",
+      "background": "dark"
+    },
+    "soundtoys": {
+      "status": "collected",
+      "file": "soundtoys.png",
+      "sourcePage": "https://www.soundtoys.com/",
+      "sourceUrl": "https://www.soundtoys.com/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "eventide": {
+      "status": "collected",
+      "file": "eventide.png",
+      "sourcePage": "https://www.eventideaudio.com/",
+      "sourceUrl": "https://cdn.eventideaudio.com/uploads/2024/07/cropped-E-icon-v2-24-180x180.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "valhalla-dsp": {
+      "status": "collected",
+      "file": "valhalla-dsp.png",
+      "sourcePage": "https://valhalladsp.com/",
+      "sourceUrl": "https://valhalladsp.com/wp-content/uploads/2020/01/cropped-valhalla_helmet_black-webicon-180x180.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "baby-audio": {
+      "status": "collected",
+      "file": "baby-audio.png",
+      "sourcePage": "https://babyaud.io/",
+      "sourceUrl": "https://cdn.prod.website-files.com/687ee2fa7f073e59ed93f259/68c72cbb2f003332efcd6006_favicon%20(1).png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "d16-group": {
+      "status": "collected",
+      "file": "d16-group.svg",
+      "sourcePage": "https://d16.pl/",
+      "sourceUrl": "https://d16.pl/images/web/logo.svg",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "audiothing": {
+      "status": "collected",
+      "file": "audiothing.png",
+      "sourcePage": "https://www.audiothing.net/",
+      "sourceUrl": "https://www.audiothing.net/assets/favicon.webp",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "minimal-audio": {
+      "status": "collected",
+      "file": "minimal-audio.png",
+      "sourcePage": "https://www.minimal.audio/",
+      "sourceUrl": "https://www.minimal.audio/assets/shared/favicons/apple-touch-icon-180x180-80e332e2e04153968e534f6af0bf8a071c5d83286f504abf3d21b3c9e8b826a1.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "cableguys": {
+      "status": "collected",
+      "file": "cableguys.png",
+      "sourcePage": "https://www.cableguys.com/",
+      "sourceUrl": "https://www.cableguys.com/favicon/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "sugar-bytes": {
+      "status": "collected",
+      "file": "sugar-bytes.png",
+      "sourcePage": "https://sugar-bytes.de/",
+      "sourceUrl": "https://sugar-bytes.de/themes/sugar-bytes.de/assets/favicons/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "devious-machines": {
+      "status": "collected",
+      "file": "devious-machines.png",
+      "sourcePage": "https://deviousmachines.com/",
+      "sourceUrl": "https://deviousmachines.com/wp-content/uploads/2020/07/cropped-android-chrome-512x512-1-180x180.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "freakshow-industries": {
+      "status": "collected",
+      "file": "freakshow-industries.png",
+      "sourcePage": "https://freakshowindustries.com/",
+      "sourceUrl": "https://freakshowindustries.com/images/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "unfiltered-audio": {
+      "status": "collected",
+      "file": "unfiltered-audio.png",
+      "sourcePage": "https://www.unfilteredaudio.com/",
+      "sourceUrl": "https://www.unfilteredaudio.com/cdn/shop/files/favicon_32x32.png?v=1613151631",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "glitchmachines": {
+      "status": "collected",
+      "file": "glitchmachines.png",
+      "sourcePage": "https://glitchmachines.com/",
+      "sourceUrl": "https://glitchmachines.com/wp-content/themes/gm/images/webclip.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "kilohearts": {
+      "status": "collected",
+      "file": "kilohearts.png",
+      "sourcePage": "https://kilohearts.com/",
+      "sourceUrl": "https://kilohearts.com/resources/media_static/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "polyverse-music": {
+      "status": "collected",
+      "file": "polyverse-music.png",
+      "sourcePage": "https://polyversemusic.com/",
+      "sourceUrl": "https://polyversemusic.com/wp-content/uploads/2019/08/cropped-POLYVERSE_ICON_COLOR-300x300.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "output": {
+      "status": "collected",
+      "file": "output.png",
+      "sourcePage": "https://output.com/",
+      "sourceUrl": "https://output.com/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "aberrant-dsp": {
+      "status": "collected",
+      "file": "aberrant-dsp.png",
+      "sourcePage": "https://aberrantdsp.com/",
+      "sourceUrl": "https://aberrantdsp.com/wp-content/uploads/2020/11/cropped-2020LogoCircleSmall-180x180.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "goodhertz": {
+      "status": "collected",
+      "file": "goodhertz.png",
+      "sourcePage": "https://goodhertz.com/",
+      "sourceUrl": "https://static.goodhertz.com/static/store/favicon/apple-touch-icon.f6c45d4c73c4.png?t=1",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "denise-audio": {
+      "status": "collected",
+      "file": "denise-audio.png",
+      "sourcePage": "https://www.deniseaudio.com/",
+      "sourceUrl": "https://cdn.prod.website-files.com/64e12f223df2a4e609434ce5/6500e0f574ac920fd6979620_Nyt%20Projekt%20(9)%20copy%202.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "xln-audio": {
+      "status": "collected",
+      "file": "xln-audio.png",
+      "sourcePage": "https://www.xlnaudio.com/",
+      "sourceUrl": "https://www.xlnaudio.com/apple-touch-icon-60x60.png?v=gHJoEm89",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "cymatics": {
+      "status": "collected",
+      "file": "cymatics.png",
+      "sourcePage": "https://cymatics.fm/",
+      "sourceUrl": "https://cymatics.fm/cdn/shop/files/favicon_32x32.png?v=1613761897",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "wavesfactory": {
+      "status": "collected",
+      "file": "wavesfactory.png",
+      "sourcePage": "https://www.wavesfactory.com/",
+      "sourceUrl": "https://www.wavesfactory.com/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "united-plugins": {
+      "status": "collected",
+      "file": "united-plugins.png",
+      "sourcePage": "https://unitedplugins.com/",
+      "sourceUrl": "https://unitedplugins.com/assets/app-icons/apple-icon-180x180.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "zynaptiq": {
+      "status": "collected",
+      "file": "zynaptiq.png",
+      "sourcePage": "https://www.zynaptiq.com/",
+      "sourceUrl": "https://www.zynaptiq.com/fileadmin/templates/img/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "inear-display": {
+      "status": "collected",
+      "file": "inear-display.png",
+      "sourcePage": "https://www.ineardisplay.com/",
+      "sourceUrl": "https://www.ineardisplay.com/favicon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "sinevibes": {
+      "status": "collected",
+      "file": "sinevibes.png",
+      "sourcePage": "https://www.sinevibes.com/",
+      "sourceUrl": "https://www.sinevibes.com/template/graphics/favicon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "hy-plugins": {
+      "status": "unavailable",
+      "sourcePage": "https://hy-plugins.com/",
+      "checkedAt": "2026-12-23",
+      "reason": "HTTP 404"
+    },
+    "audiomodern": {
+      "status": "unavailable",
+      "sourcePage": "https://audiomodern.com/",
+      "checkedAt": "2026-12-23",
+      "reason": "HTTP 403; HTTP 403"
+    },
+    "ujam": {
+      "status": "collected",
+      "file": "ujam.png",
+      "sourcePage": "https://www.ujam.com/",
+      "sourceUrl": "https://www.ujam.com/typo3conf/ext/site_base/Resources/Public/Icons/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "sound-particles": {
+      "status": "collected",
+      "file": "sound-particles.png",
+      "sourcePage": "https://soundparticles.com/",
+      "sourceUrl": "https://soundparticles.com/assets/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "liquidsonics": {
+      "status": "collected",
+      "file": "liquidsonics.png",
+      "sourcePage": "https://www.liquidsonics.com/",
+      "sourceUrl": "https://www.liquidsonics.com/wp-content/uploads/2017/02/cropped-LS-transparent-512px-300x300.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "relab-development": {
+      "status": "collected",
+      "file": "relab-development.png",
+      "sourcePage": "https://relabdevelopment.com/",
+      "sourceUrl": "https://relabdevelopment.com/wp-content/uploads/2022/09/512px_icon_black-300x300.jpg",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "exponential-audio": {
+      "status": "unavailable",
+      "sourcePage": "https://www.izotope.com/",
+      "checkedAt": "2026-12-23",
+      "reason": "Official site serves the iZotope group icon, not an Exponential Audio logo; not substituted"
+    },
+    "2caudio": {
+      "status": "collected",
+      "file": "2caudio.png",
+      "sourcePage": "https://www.2caudio.com/",
+      "sourceUrl": "https://www.2caudio.com/template/img/logo_footer.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "audio-ease": {
+      "status": "collected",
+      "file": "audio-ease.png",
+      "sourcePage": "https://www.audioease.com/",
+      "sourceUrl": "https://www.audioease.com/favicon-gray.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "lexicon": {
+      "status": "collected",
+      "file": "lexicon.png",
+      "sourcePage": "https://lexiconpro.com/fr",
+      "sourceUrl": "https://adn.harmanpro.com/assets/lexicon/logo-96x96-aa6abbedc914ff3a1c4ccfb6cf4e3da6591a9f24d9e540fedef46a26ad3bfa7d.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "tc-electronic": {
+      "status": "collected",
+      "file": "tc-electronic.png",
+      "sourcePage": "https://www.tcelectronic.com/en",
+      "sourceUrl": "https://www.tcelectronic.com/favicons/tc-electronic.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "eastwest": {
+      "status": "collected",
+      "file": "eastwest.png",
+      "sourcePage": "https://www.soundsonline.com/",
+      "sourceUrl": "https://www.soundsonline.com/images/favicn.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "dear-reality": {
+      "status": "unavailable",
+      "sourcePage": "https://www.dear-reality.com/",
+      "checkedAt": "2026-12-23",
+      "reason": "Cross-domain redirect requires review: sennheiser.com"
+    },
+    "ircam": {
+      "status": "collected",
+      "file": "ircam.png",
+      "sourcePage": "https://www.ircam.fr/fr",
+      "sourceUrl": "https://www.ircam.fr/favicon.ico?favicon.1f5f49nbym0z_.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "acon-digital": {
+      "status": "collected",
+      "file": "acon-digital.png",
+      "sourcePage": "https://acondigital.com/",
+      "sourceUrl": "https://acondigital.com/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "holoplot": {
+      "status": "collected",
+      "file": "holoplot.png",
+      "sourcePage": "https://www.holoplot.com/",
+      "sourceUrl": "https://cdn.prod.website-files.com/684970021e66775b3730e124/6891b4ed9f62ce6ff7a8bff5_Holoplot%20256.jpg",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "auburn-sounds": {
+      "status": "collected",
+      "file": "auburn-sounds.png",
+      "sourcePage": "https://www.auburnsounds.com/",
+      "sourceUrl": "https://www.auburnsounds.com/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "native-instruments": {
+      "status": "collected",
+      "file": "native-instruments.svg",
+      "sourcePage": "https://www.native-instruments.com/",
+      "sourceUrl": "https://www.native-instruments.com/cdn/shop/files/Native-Instruments-favicon.svg?crop=center&height=32&v=1772641539&width=32",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "arturia": {
+      "status": "collected",
+      "file": "arturia.png",
+      "sourcePage": "https://www.arturia.com/",
+      "sourceUrl": "https://medias.arturia.net/images/apple-icon-120x120.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "spectrasonics": {
+      "status": "collected",
+      "file": "spectrasonics.png",
+      "sourcePage": "https://www.spectrasonics.net/",
+      "sourceUrl": "https://cdn.spectrasonics.net/website/sps/products/justprismv3.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "u-he": {
+      "status": "collected",
+      "file": "u-he.png",
+      "sourcePage": "https://u-he.com/",
+      "sourceUrl": "https://u-he.com/assets/images/u-he-logo.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "xfer-records": {
+      "status": "collected",
+      "file": "xfer-records.png",
+      "sourcePage": "https://xferrecords.com/",
+      "sourceUrl": "https://xferrecords.com/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "korg": {
+      "status": "collected",
+      "file": "korg.png",
+      "sourcePage": "https://www.korg.com/fr/",
+      "sourceUrl": "https://www.korg.com/global/images/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "roland": {
+      "status": "collected",
+      "file": "roland.png",
+      "sourcePage": "https://www.roland.com/global/",
+      "sourceUrl": "https://static.roland.com/global/images/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "uvi": {
+      "status": "collected",
+      "file": "uvi.png",
+      "sourcePage": "https://www.uvi.net/",
+      "sourceUrl": "https://www.uvi.net/build/assets/favicon-GdqrPo9o.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "cherry-audio": {
+      "status": "collected",
+      "file": "cherry-audio.png",
+      "sourcePage": "https://cherryaudio.com/",
+      "sourceUrl": "https://cherryaudio.com/favicons/apple-touch-icon.png?v=3",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "gforce-software": {
+      "status": "collected",
+      "file": "gforce-software.png",
+      "sourcePage": "https://www.gforcesoftware.com/",
+      "sourceUrl": "https://www.gforcesoftware.com/wp-content/uploads/2026/06/cropped-GF_Symbol_BLACK_C-scaled-2-180x180.jpg",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "synapse-audio": {
+      "status": "collected",
+      "file": "synapse-audio.png",
+      "sourcePage": "https://www.synapse-audio.com/",
+      "sourceUrl": "https://www.synapse-audio.com/layout/salogoiconb.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "reveal-sound": {
+      "status": "collected",
+      "file": "reveal-sound.png",
+      "sourcePage": "https://www.reveal-sound.com/",
+      "sourceUrl": "https://static.reveal-sound.com/favicon/apple-icon-57x57.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "lennardigital": {
+      "status": "collected",
+      "file": "lennardigital.png",
+      "sourcePage": "https://www.lennardigital.com/home/",
+      "sourceUrl": "https://www.lennardigital.com/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "kv331-audio": {
+      "status": "collected",
+      "file": "kv331-audio.png",
+      "sourcePage": "https://www.kv331audio.com/",
+      "sourceUrl": "https://cdn77.synthmaster.com/images/ico/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "rob-papen": {
+      "status": "collected",
+      "file": "rob-papen.png",
+      "sourcePage": "https://www.robpapen.com/",
+      "sourceUrl": "https://www.robpapen.com/images/favicon.ico?v=1",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "waldorf-music": {
+      "status": "collected",
+      "file": "waldorf-music.png",
+      "sourcePage": "https://waldorfmusic.com/",
+      "sourceUrl": "https://waldorfmusic.com/wp-content/uploads/2022/11/Favicon-Apple-Touch.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "tal-software": {
+      "status": "collected",
+      "file": "tal-software.png",
+      "sourcePage": "https://tal-software.com/",
+      "sourceUrl": "https://tal-software.com/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "applied-acoustics-systems": {
+      "status": "collected",
+      "file": "applied-acoustics-systems.png",
+      "sourcePage": "https://www.applied-acoustics.com/",
+      "sourceUrl": "https://static.www.applied-acoustics.com/images/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "tracktion": {
+      "status": "collected",
+      "file": "tracktion.png",
+      "sourcePage": "https://www.tracktion.com/",
+      "sourceUrl": "https://www.tracktion.com/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "discodsp": {
+      "status": "unavailable",
+      "sourcePage": "https://www.discodsp.com/",
+      "checkedAt": "2026-12-23",
+      "reason": "HTTP 999"
+    },
+    "full-bucket-music": {
+      "status": "collected",
+      "file": "full-bucket-music.png",
+      "sourcePage": "https://www.fullbucket.de/music/",
+      "sourceUrl": "https://www.fullbucket.de/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "audio-damage": {
+      "status": "collected",
+      "file": "audio-damage.png",
+      "sourcePage": "https://www.audiodamage.com/",
+      "sourceUrl": "https://www.audiodamage.com/cdn/shop/files/auda_logo_330x.png?v=1768568955",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "madrona-labs": {
+      "status": "collected",
+      "file": "madrona-labs.png",
+      "sourcePage": "https://madronalabs.com/",
+      "sourceUrl": "https://madronalabs.com/assets/favicon-144-d118070389c7ac2c6d193327ae2bb76257b2de98b56c96d65080eb59e0e985be.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "newfangled-audio": {
+      "status": "collected",
+      "file": "newfangled-audio.png",
+      "sourcePage": "https://www.newfangledaudio.com/",
+      "sourceUrl": "https://static.wixstatic.com/media/bc5df0_0fe057ad1ac447e0998b0ed369620819%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/bc5df0_0fe057ad1ac447e0998b0ed369620819%7Emv2.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "sonic-academy": {
+      "status": "collected",
+      "file": "sonic-academy.png",
+      "sourcePage": "https://www.sonicacademy.com/",
+      "sourceUrl": "https://www.sonicacademy.com/assets/favicons/apple-touch-icon-57x57-3cfa9f99e64459f6f180e39a4bc8593bfa4bab4fb2c32a39b4a831b604bc6d69.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "vengeance-sound": {
+      "status": "collected",
+      "file": "vengeance-sound.png",
+      "sourcePage": "https://www.vengeance-sound.com/",
+      "sourceUrl": "https://www.vengeance-sound.com/img/vengeance_logo.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "initial-audio": {
+      "status": "collected",
+      "file": "initial-audio.png",
+      "sourcePage": "https://initialaudio.com/",
+      "sourceUrl": "https://initialaudio.com/wp-content/uploads/2025/03/cropped-icon3-180x180.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "sampleson": {
+      "status": "collected",
+      "file": "sampleson.png",
+      "sourcePage": "https://sampleson.com/",
+      "sourceUrl": "https://sampleson.com/img/favicon-180.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "samples-from-mars": {
+      "status": "collected",
+      "file": "samples-from-mars.png",
+      "sourcePage": "https://samplesfrommars.com/",
+      "sourceUrl": "https://samplesfrommars.com/cdn/shop/t/209/assets/favicon.png?v=5700484373854702741794578867",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "neural-dsp": {
+      "status": "collected",
+      "file": "neural-dsp.png",
+      "sourcePage": "https://neuraldsp.com/",
+      "sourceUrl": "https://neuraldsp.com/icons/apple-touch-icon-120x120.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "positive-grid": {
+      "status": "collected",
+      "file": "positive-grid.png",
+      "sourcePage": "https://www.positivegrid.com/",
+      "sourceUrl": "https://www.positivegrid.com/icon-192.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "line-6": {
+      "status": "collected",
+      "file": "line-6.png",
+      "sourcePage": "https://line6.com/",
+      "sourceUrl": "https://line6.com/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "stl-tones": {
+      "status": "collected",
+      "file": "stl-tones.png",
+      "sourcePage": "https://www.stltones.com/",
+      "sourceUrl": "https://www.stltones.com/cdn/shop/files/Favicon-S_32x32.png?v=1642715403",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "bogren-digital": {
+      "status": "collected",
+      "file": "bogren-digital.svg",
+      "sourcePage": "https://bogrendigital.com/",
+      "sourceUrl": "https://bogrendigital.com/cdn/shop/files/bogren-favicon-transparent.svg?crop=center&height=32&v=1793188094&width=32",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "ml-sound-lab": {
+      "status": "collected",
+      "file": "ml-sound-lab.png",
+      "sourcePage": "https://ml-sound-lab.com/",
+      "sourceUrl": "https://ml-sound-lab.com/cdn/shop/files/favico4_32x32.png?v=1613553275",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "mercuriall-audio": {
+      "status": "collected",
+      "file": "mercuriall-audio.png",
+      "sourcePage": "https://mercuriall.com/cms/",
+      "sourceUrl": "https://mercuriall.com/cms/sites/all/themes/mercuriall_bs/icons/apple-touch-icon.png?v=2",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "nembrini-audio": {
+      "status": "collected",
+      "file": "nembrini-audio.png",
+      "sourcePage": "https://www.nembriniaudio.com/",
+      "sourceUrl": "https://www.nembriniaudio.com/cdn/shop/files/Logo_icon_50x50_dd8839aa-7ac2-4c4d-9a95-614ec6358ef7_32x32.jpg?v=1613511858",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "kuassa": {
+      "status": "collected",
+      "file": "kuassa.png",
+      "sourcePage": "https://www.kuassa.com/",
+      "sourceUrl": "https://www.kuassa.com/wp-content/uploads/2021/07/logo-kuassa-black-round-100px-2021.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "audio-assault": {
+      "status": "collected",
+      "file": "audio-assault.png",
+      "sourcePage": "https://audioassault.mx/",
+      "sourceUrl": "https://audioassault.mx/img/minilogo.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon",
+      "background": "dark"
+    },
+    "aurora-dsp": {
+      "status": "collected",
+      "file": "aurora-dsp.svg",
+      "sourcePage": "https://auroradsp.com/",
+      "sourceUrl": "https://auroradsp.com/themes/dark_hummingbird/assets/img/aurora-logotype-bk.svg",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "lancaster-audio": {
+      "status": "collected",
+      "file": "lancaster-audio.png",
+      "sourcePage": "https://lancasteraudio.com/",
+      "sourceUrl": "https://lancasteraudio.com/wp-content/uploads/2018/06/cropped-LogoTextBlack-180x180.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "two-notes-audio-engineering": {
+      "status": "unavailable",
+      "sourcePage": "https://www.two-notes.com/",
+      "checkedAt": "2026-12-23",
+      "reason": "HTTP 403; HTTP 403"
+    },
+    "scuffham-amps": {
+      "status": "collected",
+      "file": "scuffham-amps.png",
+      "sourcePage": "https://www.scuffhamamps.com/",
+      "sourceUrl": "https://www.scuffhamamps.com/templates/scuffham/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "ignite-amps": {
+      "status": "collected",
+      "file": "ignite-amps.png",
+      "sourcePage": "https://www.igniteamps.com/",
+      "sourceUrl": "https://www.igniteamps.com/images/ignite-amps-favicon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "tse-audio": {
+      "status": "collected",
+      "file": "tse-audio.png",
+      "sourcePage": "https://www.tseaudio.com/home",
+      "sourceUrl": "https://www.tseaudio.com/assets/ico/favicon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "antares": {
+      "status": "collected",
+      "file": "antares.png",
+      "sourcePage": "https://www.antarestech.com/",
+      "sourceUrl": "https://www.antarestech.com/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "celemony": {
+      "status": "collected",
+      "file": "celemony.png",
+      "sourcePage": "https://www.celemony.com/fr/start",
+      "sourceUrl": "https://www.celemony.com/WebObjects/CMSApp.woa/Contents/WebServerResources/img/celemony_logo.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "synchro-arts": {
+      "status": "collected",
+      "file": "synchro-arts.png",
+      "sourcePage": "https://www.synchroarts.com/",
+      "sourceUrl": "https://cdn.prod.website-files.com/65d51e7b54a239fbf125ec65/65d52b4a2c556967c4645d8c_SA_Logo_Dark_256.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "sonible": {
+      "status": "collected",
+      "file": "sonible.png",
+      "sourcePage": "https://www.sonible.com/",
+      "sourceUrl": "https://www.sonible.com/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "accentize": {
+      "status": "collected",
+      "file": "accentize.png",
+      "sourcePage": "https://www.accentize.com/?v=82a9e4d26595",
+      "sourceUrl": "https://www.accentize.com/wp-content/uploads/2026/01/cropped-favicon-transparent-180x180.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "supertone": {
+      "status": "unavailable",
+      "sourcePage": "https://www.supertone.ai/",
+      "checkedAt": "2026-12-23",
+      "reason": "Supertone product line moved to Antinode Audio; successor logo not substituted for original publisher"
+    },
+    "crumplepop": {
+      "status": "collected",
+      "file": "crumplepop.svg",
+      "sourcePage": "https://borisfx.com/products/crumplepop/",
+      "sourceUrl": "https://borisfx-com-res.cloudinary.com/image/upload/v1772151244/Marketing/2026%20Logos/CrumplePop/Icon/SVG/CrumplePop.svg",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "toontrack": {
+      "status": "collected",
+      "file": "toontrack.png",
+      "sourcePage": "https://www.toontrack.com/",
+      "sourceUrl": "https://www.toontrack.com/app/themes/wpbootstrap/favicons/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "steven-slate-drums": {
+      "status": "collected",
+      "file": "steven-slate-drums.png",
+      "sourcePage": "https://stevenslatedrums.com/",
+      "sourceUrl": "https://stevenslatedrums.com/favicon.ico?favicon.064dqtvw7gp-l.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "bfd-drums": {
+      "status": "collected",
+      "file": "bfd-drums.png",
+      "sourcePage": "https://www.bfddrums.com/",
+      "sourceUrl": "https://www.bfddrums.com/icons/icon-48x48.png?v=3825a3a626738475eac5859363e64047",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "getgood-drums": {
+      "status": "collected",
+      "file": "getgood-drums.svg",
+      "sourcePage": "https://ggd.co/",
+      "sourceUrl": "https://ggd.co/cdn/shop/t/75/assets/favicon.svg?v=107346828094330745311743465079",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "mixwave": {
+      "status": "collected",
+      "file": "mixwave.png",
+      "sourcePage": "https://mixwave.com/",
+      "sourceUrl": "https://mixwave.com/cdn/shop/files/mw-fav-icon-2024_32x32.png?v=1740350272",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "drumforge": {
+      "status": "collected",
+      "file": "drumforge.png",
+      "sourcePage": "https://drumforge.com/",
+      "sourceUrl": "https://drumforge.com/cdn/shop/files/favicon_180x180.png?v=1640545956",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "spitfire-audio": {
+      "status": "collected",
+      "file": "spitfire-audio.png",
+      "sourcePage": "https://www.spitfireaudio.com/en-eu",
+      "sourceUrl": "https://www.spitfireaudio.com/cdn/shop/files/favicon.png?crop=center&height=57&v=1756303850&width=57",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "orchestral-tools": {
+      "status": "collected",
+      "file": "orchestral-tools.png",
+      "sourcePage": "https://www.orchestraltools.com/",
+      "sourceUrl": "https://www.orchestraltools.com/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "vienna-symphonic-library": {
+      "status": "collected",
+      "file": "vienna-symphonic-library.png",
+      "sourcePage": "https://www.vsl.co.at/",
+      "sourceUrl": "https://www.vsl.co.at/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "audio-imperia": {
+      "status": "collected",
+      "file": "audio-imperia.png",
+      "sourcePage": "https://www.audioimperia.com/",
+      "sourceUrl": "https://www.audioimperia.com/wp-content/uploads/2021/03/ms-icon-150x150-1.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "heavyocity": {
+      "status": "collected",
+      "file": "heavyocity.png",
+      "sourcePage": "https://heavyocity.com/",
+      "sourceUrl": "https://heavyocity.com/cdn/shop/files/HY_Favicon.jpg?crop=center&height=32&v=1768449216&width=32",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "8dio": {
+      "status": "collected",
+      "file": "8dio.png",
+      "sourcePage": "https://8dio.com/",
+      "sourceUrl": "https://8dio.com/cdn/shop/files/8diofav2_32x32.png?v=1731693047",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon",
+      "background": "dark"
+    },
+    "impact-soundworks": {
+      "status": "collected",
+      "file": "impact-soundworks.png",
+      "sourcePage": "https://impactsoundworks.com/",
+      "sourceUrl": "https://impactsoundworks.com/wp-content/uploads/2018/04/cropped-isw-logo-180x180.jpg",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "best-service": {
+      "status": "collected",
+      "file": "best-service.png",
+      "sourcePage": "https://www.bestservice.com/en/index.html",
+      "sourceUrl": "https://www.bestservice.com/img/touch-icons/touch-icon-iphone.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "projectsam": {
+      "status": "collected",
+      "file": "projectsam.png",
+      "sourcePage": "https://projectsam.com/",
+      "sourceUrl": "https://projectsam.com/img/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "soniccouture": {
+      "status": "collected",
+      "file": "soniccouture.png",
+      "sourcePage": "https://www.soniccouture.com/en/",
+      "sourceUrl": "https://www.soniccouture.com/images/favicon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "modartt": {
+      "status": "collected",
+      "file": "modartt.png",
+      "sourcePage": "https://www.modartt.com/",
+      "sourceUrl": "https://www.modartt.com/assets/favicon-modartt.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "oeksound": {
+      "status": "collected",
+      "file": "oeksound.png",
+      "sourcePage": "https://oeksound.com/",
+      "sourceUrl": "https://oeksound.com/favicon-32x32.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "sound-radix": {
+      "status": "collected",
+      "file": "sound-radix.png",
+      "sourcePage": "https://www.soundradix.com/",
+      "sourceUrl": "https://www.soundradix.com/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "leapwing-audio": {
+      "status": "collected",
+      "file": "leapwing-audio.png",
+      "sourcePage": "https://www.leapwingaudio.com/",
+      "sourceUrl": "https://www.leapwingaudio.com/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "mastering-the-mix": {
+      "status": "collected",
+      "file": "mastering-the-mix.png",
+      "sourcePage": "https://www.masteringthemix.com/",
+      "sourceUrl": "https://www.masteringthemix.com/cdn/shop/files/mtm_logo_Square_Black_Transparent.png?v=1784377678&width=180",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "fuse-audio-labs": {
+      "status": "collected",
+      "file": "fuse-audio-labs.png",
+      "sourcePage": "https://fuseaudiolabs.com/",
+      "sourceUrl": "https://fuseaudiolabs.com/images/apple-touch-icon-120x120-precomposed.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "audified": {
+      "status": "collected",
+      "file": "audified.png",
+      "sourcePage": "https://audified.com/",
+      "sourceUrl": "https://audified.com/wp-content/uploads/2023/08/favicon2.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "harrison-audio": {
+      "status": "collected",
+      "file": "harrison-audio.png",
+      "sourcePage": "https://harrisonaudio.com/",
+      "sourceUrl": "https://harrisonaudio.com/assets/template/images/favicons/harrison/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "metric-halo": {
+      "status": "collected",
+      "file": "metric-halo.png",
+      "sourcePage": "https://mhsecure.com/metric_halo/",
+      "sourceUrl": "https://mhsecure.com/metric_halo/templates/MHv2/images/MHLogoWeb.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "crave-dsp": {
+      "status": "collected",
+      "file": "crave-dsp.png",
+      "sourcePage": "https://cravedsp.com/",
+      "sourceUrl": "https://cravedsp.com/apple-touch-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "three-body-technology": {
+      "status": "collected",
+      "file": "three-body-technology.png",
+      "sourcePage": "https://www.threebodytech.com/",
+      "sourceUrl": "https://www.threebodytech.com/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "kush-audio": {
+      "status": "collected",
+      "file": "kush-audio.png",
+      "sourcePage": "https://thehouseofkush.com/",
+      "sourceUrl": "https://thehouseofkush.com/cdn/shop/files/batlogo_favicon_1ea05422-c569-4e70-8519-4b5800bb6d60.png?v=1646983964",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "sly-fi-digital": {
+      "status": "collected",
+      "file": "sly-fi-digital.png",
+      "sourcePage": "https://www.slyfidigital.com/",
+      "sourceUrl": "https://cdn.prod.website-files.com/59cc025ddd963100018ecad7/5a9b0ff5a2f0dc0001b4e0ca_SlyFiFaviBIGr.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "empirical-labs": {
+      "status": "collected",
+      "file": "empirical-labs.png",
+      "sourcePage": "https://www.empiricallabs.com/",
+      "sourceUrl": "https://www.empiricallabs.com/wp-content/uploads/cropped-eli_knob512-180x180.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "klanghelm": {
+      "status": "collected",
+      "file": "klanghelm.png",
+      "sourcePage": "https://klanghelm.com/contents/common/main.html",
+      "sourceUrl": "https://klanghelm.com/assets/img/icons/Klanghelm-touch-icon-128.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "variety-of-sound": {
+      "status": "unavailable",
+      "sourcePage": "https://varietyofsound.wordpress.com/",
+      "checkedAt": "2026-12-23",
+      "reason": "Official site has text-only publisher branding; WordPress platform icon excluded"
+    },
+    "airwindows": {
+      "status": "collected",
+      "file": "airwindows.png",
+      "sourcePage": "https://www.airwindows.com/",
+      "sourceUrl": "https://www.airwindows.com/wp-content/uploads/fbrfg/apple-touch-icon.png?v=PYEK6R3we0",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "analog-empire": {
+      "status": "unavailable",
+      "sourcePage": null,
+      "checkedAt": "2026-12-23",
+      "reason": "Official website not verified"
+    },
+    "audio-ollie": {
+      "status": "collected",
+      "file": "audio-ollie.png",
+      "sourcePage": "https://www.audioollie.com/",
+      "sourceUrl": "https://assets.squarespace.com/universal/default-favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "sample-logic": {
+      "status": "collected",
+      "file": "sample-logic.png",
+      "sourcePage": "https://www.samplelogic.com/",
+      "sourceUrl": "https://www.samplelogic.com/wp-content/themes/samplelogic/assets/images/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "soundiron": {
+      "status": "collected",
+      "file": "soundiron.png",
+      "sourcePage": "https://soundiron.com/",
+      "sourceUrl": "https://soundiron.com/cdn/shop/files/Favicon_2019_32x32.png?v=1613545498",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "strezov-sampling": {
+      "status": "collected",
+      "file": "strezov-sampling.png",
+      "sourcePage": "https://www.strezov-sampling.com/",
+      "sourceUrl": "https://www.strezov-sampling.com/data/images/favicon.png?v=9936",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "zero-g": {
+      "status": "collected",
+      "file": "zero-g.png",
+      "sourcePage": "https://zero-g.co.uk/",
+      "sourceUrl": "https://zero-g.co.uk/cdn/shop/files/zero-g-logo-shopify-fav_32x32.png?v=1614339464",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "audiobro": {
+      "status": "collected",
+      "file": "audiobro.png",
+      "sourcePage": "https://audiobro.com/",
+      "sourceUrl": "https://audiobro.com/wp-content/uploads/2023/01/cropped-Audiobro-Flavicon-v2-512x512-1-180x180.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "orange-tree-samples": {
+      "status": "collected",
+      "file": "orange-tree-samples.png",
+      "sourcePage": "https://www.orangetreesamples.com/",
+      "sourceUrl": "https://www.orangetreesamples.com/images/57x57/apple-icon.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "ample-sound": {
+      "status": "collected",
+      "file": "ample-sound.png",
+      "sourcePage": "https://www.amplesound.net/en/index.asp",
+      "sourceUrl": "https://www.amplesound.net/images/as.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "musiclab": {
+      "status": "collected",
+      "file": "musiclab.png",
+      "sourcePage": "https://www.musiclab.com/",
+      "sourceUrl": "https://www.musiclab.com/assets/templates/musiclab/slider/img/RG5/logo-musiclab.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon",
+      "background": "dark"
+    },
+    "prominy": {
+      "status": "collected",
+      "file": "prominy.png",
+      "sourcePage": "https://prominy.com/",
+      "sourceUrl": "https://prominy.com/en/wp-content/uploads/2019/05/favicon.ico",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "submission-audio": {
+      "status": "collected",
+      "file": "submission-audio.png",
+      "sourcePage": "https://www.submissionaudio.com/",
+      "sourceUrl": "https://www.submissionaudio.com/cdn/shop/files/SubMission_Audio_Favicon_16e40f0e-f0c3-4776-9565-05bc53ddd1a1.png?crop=center&height=32&v=1613749689&width=32",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "solemn-tones": {
+      "status": "collected",
+      "file": "solemn-tones.png",
+      "sourcePage": "https://solemntones.com/",
+      "sourceUrl": "https://solemntones.com/cdn/shop/files/solemn_tones_white_logo_0da0524f-e11b-407d-9a31-962883fb6d1e.png?v=1797021265&width=194",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "spectre-digital": {
+      "status": "collected",
+      "file": "spectre-digital.png",
+      "sourcePage": "https://spectredigital.com/",
+      "sourceUrl": "https://spectredigital.com/cdn/shop/files/spectre-digital-favicon.png?crop=center&height=32&v=1792118904&width=32",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "audio-modeling": {
+      "status": "collected",
+      "file": "audio-modeling.png",
+      "sourcePage": "https://audiomodeling.com/",
+      "sourceUrl": "https://audiomodeling.com/apple-icon.png?apple-icon.32m-su83jok_3.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "physical-audio": {
+      "status": "collected",
+      "file": "physical-audio.png",
+      "sourcePage": "https://physicalaudio.co.uk/",
+      "sourceUrl": "https://physicalaudio.co.uk/wp-content/uploads/2024/01/cropped-LogoSqDark-180x180.jpg",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "rhizomatic-software": {
+      "status": "collected",
+      "file": "rhizomatic-software.png",
+      "sourcePage": "https://rhizomatic.fr/",
+      "sourceUrl": "https://rhizomatic.fr/wp-content/uploads/2020/04/Logo-Black-512-300x300.png",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    },
+    "fors": {
+      "status": "collected",
+      "file": "fors.svg",
+      "sourcePage": "https://fors.fm/",
+      "sourceUrl": "https://fors.fm/icon.svg",
+      "checkedAt": "2026-12-23",
+      "kind": "official-site-icon"
+    }
+  }
+}
