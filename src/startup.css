@@ -1,0 +1,54 @@
+/* Loaded by HTML, independently of renderer JavaScript and its dependencies. */
+.startup {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 48px 32px;
+  background: #faf9f6;
+  color: #292b28;
+  font:
+    13px/1.8 -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+.startup[hidden],
+.startup [hidden] {
+  display: none !important;
+}
+.startup-content {
+  width: min(460px, 100%);
+}
+.startup-label {
+  margin: 0 0 20px;
+  color: #6d7069;
+  font-size: 11px;
+}
+.startup h1 {
+  margin: 0 0 12px;
+  font-size: 25px;
+  letter-spacing: -0.5px;
+  font-weight: 550;
+}
+.startup p {
+  margin: 10px 0;
+}
+.startup-detail {
+  overflow-wrap: anywhere;
+  color: #923e2b;
+}
+.startup button {
+  margin-top: 15px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 4px;
+  background: #292b28;
+  color: #faf9f6;
+  font: inherit;
+  cursor: pointer;
+}
+.startup button:focus-visible {
+  outline: 2px solid #aa452c;
+  outline-offset: 3px;
+}

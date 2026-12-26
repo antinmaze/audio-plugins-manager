@@ -1,0 +1,1712 @@
+{
+  "version": 1,
+  "brands": [
+    {
+      "id": "universal-audio",
+      "name": "Universal Audio",
+      "website": "https://www.uaudio.com/",
+      "aliases": [
+        "Universal Audio (UAD)",
+        "Universal Audio, Inc.",
+        "Universal Audio Inc.",
+        "UAUDIO"
+      ],
+      "namespaces": ["com.uaudio", "com.universalaudio"]
+    },
+    {
+      "id": "waves-audio",
+      "name": "Waves Audio",
+      "website": "https://www.waves.com/",
+      "aliases": ["Waves Audio Ltd.", "Waves Audio Ltd"],
+      "namespaces": []
+    },
+    {
+      "id": "fabfilter",
+      "name": "FabFilter",
+      "website": "https://www.fabfilter.com/",
+      "aliases": ["FabFilter Software Instruments"],
+      "namespaces": ["com.fabfilter"]
+    },
+    {
+      "id": "softube",
+      "name": "Softube",
+      "website": "https://www.softube.com/",
+      "aliases": ["Softube AB"],
+      "namespaces": []
+    },
+    {
+      "id": "plugin-alliance",
+      "name": "Plugin Alliance",
+      "website": "https://www.plugin-alliance.com/",
+      "aliases": ["Plugin Alliance LLC"],
+      "namespaces": []
+    },
+    {
+      "id": "brainworx",
+      "name": "Brainworx",
+      "website": "https://www.brainworx.audio/",
+      "aliases": ["Brainworx Audio", "Brainworx Audio GmbH"],
+      "namespaces": []
+    },
+    {
+      "id": "solid-state-logic",
+      "name": "Solid State Logic",
+      "website": "https://www.solidstatelogic.com/",
+      "aliases": ["SSL (Solid State Logic)", "Solid State Logic (SSL)"],
+      "namespaces": []
+    },
+    {
+      "id": "izotope",
+      "name": "iZotope",
+      "website": "https://www.izotope.com/",
+      "aliases": ["iZotope, Inc.", "iZotope Inc."],
+      "namespaces": []
+    },
+    {
+      "id": "slate-digital",
+      "name": "Slate Digital",
+      "website": "https://www.slatedigital.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "acustica-audio",
+      "name": "Acustica Audio",
+      "website": "https://www.acustica-audio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "sonnox",
+      "name": "Sonnox",
+      "website": "https://www.sonnox.com/",
+      "aliases": ["Sonnox Ltd", "Sonnox Limited"],
+      "namespaces": []
+    },
+    {
+      "id": "mcdsp",
+      "name": "McDSP",
+      "website": "https://www.mcdsp.com/",
+      "aliases": ["McDowell Signal Processing"],
+      "namespaces": []
+    },
+    {
+      "id": "psp-audioware",
+      "name": "PSP Audioware",
+      "website": "https://www.pspaudioware.com/",
+      "aliases": ["PSPaudioware.com"],
+      "namespaces": []
+    },
+    {
+      "id": "tokyo-dawn-labs",
+      "name": "Tokyo Dawn Labs (TDR)",
+      "website": "https://www.tokyodawn.net/",
+      "aliases": [
+        "Tokyo Dawn Labs",
+        "Tokyo Dawn Records",
+        "Tokyo Dawn Records (TDR)"
+      ],
+      "namespaces": []
+    },
+    {
+      "id": "dmg-audio",
+      "name": "DMG Audio",
+      "website": "https://www.dmgaudio.com/",
+      "aliases": ["DMGAudio"],
+      "namespaces": []
+    },
+    {
+      "id": "tone-projects",
+      "name": "Tone Projects",
+      "website": "https://www.toneprojects.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "pulsar-audio",
+      "name": "Pulsar Audio",
+      "website": "https://www.pulsar.audio/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "black-rooster-audio",
+      "name": "Black Rooster Audio",
+      "website": "https://www.blackroosteraudio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "overloud",
+      "name": "Overloud",
+      "website": "https://www.overloud.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "ik-multimedia",
+      "name": "IK Multimedia",
+      "website": "https://www.ikmultimedia.com/",
+      "aliases": ["IK Multimedia Production"],
+      "namespaces": []
+    },
+    {
+      "id": "hofa-plugins",
+      "name": "HOFA-Plugins",
+      "website": "https://hofa-plugins.de/",
+      "aliases": ["HOFA Plugins"],
+      "namespaces": []
+    },
+    {
+      "id": "maat",
+      "name": "MAAT",
+      "website": "https://www.maat.digital/",
+      "aliases": ["MAAT Digital"],
+      "namespaces": []
+    },
+    {
+      "id": "nugen-audio",
+      "name": "NUGEN Audio",
+      "website": "https://www.nugenaudio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "flux",
+      "name": "FLUX::",
+      "website": "https://www.flux.audio/",
+      "aliases": ["FLUX", "Flux Audio", "FLUX:: Sound and Picture Development"],
+      "namespaces": []
+    },
+    {
+      "id": "aom",
+      "name": "A.O.M.",
+      "website": "https://aom-factory.jp/",
+      "aliases": ["A.O.M. Factory", "A.O.M. Audio Plugins"],
+      "namespaces": []
+    },
+    {
+      "id": "tbproaudio",
+      "name": "TBProAudio",
+      "website": "https://www.tbproaudio.de/",
+      "aliases": ["TB Pro Audio"],
+      "namespaces": []
+    },
+    {
+      "id": "toneboosters",
+      "name": "ToneBoosters",
+      "website": "https://www.toneboosters.com/",
+      "aliases": ["Tone Boosters"],
+      "namespaces": []
+    },
+    {
+      "id": "voxengo",
+      "name": "Voxengo",
+      "website": "https://www.voxengo.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "meldaproduction",
+      "name": "MeldaProduction",
+      "website": "https://www.meldaproduction.com/",
+      "aliases": ["Melda Production"],
+      "namespaces": []
+    },
+    {
+      "id": "ddmf",
+      "name": "DDMF",
+      "website": "https://ddmf.eu/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "sonimus",
+      "name": "Sonimus",
+      "website": "https://www.sonimus.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "analog-obsession",
+      "name": "Analog Obsession",
+      "website": "https://www.patreon.com/analogobsession",
+      "aliases": [],
+      "namespaces": ["com.analogobsession"]
+    },
+    {
+      "id": "kiive-audio",
+      "name": "Kiive Audio",
+      "website": "https://www.kiiveaudio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "lindell-audio",
+      "name": "Lindell Audio",
+      "website": "https://www.lindellaudio.se/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "vertigo-sound",
+      "name": "Vertigo Sound",
+      "website": "https://www.vertigosound.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "spl",
+      "name": "SPL",
+      "website": "https://spl.audio/",
+      "aliases": ["Sound Performance Lab", "SPL Sound Performance Lab"],
+      "namespaces": []
+    },
+    {
+      "id": "elysia",
+      "name": "elysia",
+      "website": "https://www.elysia.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "bettermaker",
+      "name": "Bettermaker",
+      "website": "https://www.bettermaker.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "dangerous-music",
+      "name": "Dangerous Music",
+      "website": "https://www.dangerousmusic.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "kazrog",
+      "name": "Kazrog",
+      "website": "https://www.kazrog.com/",
+      "aliases": ["Kazrog LLC"],
+      "namespaces": []
+    },
+    {
+      "id": "soundtoys",
+      "name": "Soundtoys",
+      "website": "https://www.soundtoys.com/",
+      "aliases": ["Sound Toys"],
+      "namespaces": []
+    },
+    {
+      "id": "eventide",
+      "name": "Eventide",
+      "website": "https://www.eventideaudio.com/",
+      "aliases": ["Eventide Audio"],
+      "namespaces": []
+    },
+    {
+      "id": "valhalla-dsp",
+      "name": "Valhalla DSP",
+      "website": "https://valhalladsp.com/",
+      "aliases": ["ValhallaDSP", "Valhalla DSP, LLC"],
+      "namespaces": []
+    },
+    {
+      "id": "baby-audio",
+      "name": "Baby Audio",
+      "website": "https://babyaud.io/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "d16-group",
+      "name": "D16 Group",
+      "website": "https://d16.pl/",
+      "aliases": ["D16 Audio Group", "D16 Group Audio Software"],
+      "namespaces": []
+    },
+    {
+      "id": "audiothing",
+      "name": "AudioThing",
+      "website": "https://www.audiothing.net/",
+      "aliases": ["Audio Thing"],
+      "namespaces": []
+    },
+    {
+      "id": "minimal-audio",
+      "name": "Minimal Audio",
+      "website": "https://www.minimal.audio/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "cableguys",
+      "name": "Cableguys",
+      "website": "https://www.cableguys.com/",
+      "aliases": ["Cable Guys"],
+      "namespaces": []
+    },
+    {
+      "id": "sugar-bytes",
+      "name": "Sugar Bytes",
+      "website": "https://sugar-bytes.de/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "devious-machines",
+      "name": "Devious Machines",
+      "website": "https://deviousmachines.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "freakshow-industries",
+      "name": "Freakshow Industries",
+      "website": "https://freakshowindustries.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "unfiltered-audio",
+      "name": "Unfiltered Audio",
+      "website": "https://www.unfilteredaudio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "glitchmachines",
+      "name": "Glitchmachines",
+      "website": "https://glitchmachines.com/",
+      "aliases": ["Glitch Machines"],
+      "namespaces": []
+    },
+    {
+      "id": "kilohearts",
+      "name": "Kilohearts",
+      "website": "https://kilohearts.com/",
+      "aliases": ["Kilohearts AB", "Kilo Hearts"],
+      "namespaces": []
+    },
+    {
+      "id": "polyverse-music",
+      "name": "Polyverse Music",
+      "website": "https://polyversemusic.com/",
+      "aliases": ["Polyverse"],
+      "namespaces": []
+    },
+    {
+      "id": "output",
+      "name": "Output",
+      "website": "https://output.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "aberrant-dsp",
+      "name": "Aberrant DSP",
+      "website": "https://aberrantdsp.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "goodhertz",
+      "name": "Goodhertz",
+      "website": "https://goodhertz.com/",
+      "aliases": ["Goodhertz, Inc.", "Goodhertz Inc."],
+      "namespaces": []
+    },
+    {
+      "id": "denise-audio",
+      "name": "Denise Audio",
+      "website": "https://www.deniseaudio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "xln-audio",
+      "name": "XLN Audio",
+      "website": "https://www.xlnaudio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "cymatics",
+      "name": "Cymatics",
+      "website": "https://cymatics.fm/",
+      "aliases": ["Cymatics.fm"],
+      "namespaces": []
+    },
+    {
+      "id": "wavesfactory",
+      "name": "Wavesfactory",
+      "website": "https://www.wavesfactory.com/",
+      "aliases": ["Waves Factory"],
+      "namespaces": []
+    },
+    {
+      "id": "united-plugins",
+      "name": "United Plugins",
+      "website": "https://unitedplugins.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "zynaptiq",
+      "name": "Zynaptiq",
+      "website": "https://www.zynaptiq.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "inear-display",
+      "name": "Inear Display",
+      "website": "https://www.ineardisplay.com/",
+      "aliases": ["InearDisplay"],
+      "namespaces": []
+    },
+    {
+      "id": "sinevibes",
+      "name": "Sinevibes",
+      "website": "https://www.sinevibes.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "hy-plugins",
+      "name": "HY-Plugins",
+      "website": "https://hy-plugins.com/",
+      "aliases": ["HY Plugins"],
+      "namespaces": []
+    },
+    {
+      "id": "audiomodern",
+      "name": "Audiomodern",
+      "website": "https://audiomodern.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "ujam",
+      "name": "UJAM",
+      "website": "https://www.ujam.com/",
+      "aliases": ["UJAM Instruments"],
+      "namespaces": []
+    },
+    {
+      "id": "sound-particles",
+      "name": "Sound Particles",
+      "website": "https://soundparticles.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "liquidsonics",
+      "name": "LiquidSonics",
+      "website": "https://www.liquidsonics.com/",
+      "aliases": ["Liquid Sonics"],
+      "namespaces": []
+    },
+    {
+      "id": "relab-development",
+      "name": "Relab Development",
+      "website": "https://relabdevelopment.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "exponential-audio",
+      "name": "Exponential Audio",
+      "website": "https://www.izotope.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "2caudio",
+      "name": "2CAudio",
+      "website": "https://www.2caudio.com/",
+      "aliases": ["2C Audio"],
+      "namespaces": []
+    },
+    {
+      "id": "audio-ease",
+      "name": "Audio Ease",
+      "website": "https://www.audioease.com/",
+      "aliases": ["AudioEase"],
+      "namespaces": []
+    },
+    {
+      "id": "lexicon",
+      "name": "Lexicon",
+      "website": "https://lexiconpro.com/",
+      "aliases": ["Lexicon Pro", "Lexicon Professional"],
+      "namespaces": []
+    },
+    {
+      "id": "tc-electronic",
+      "name": "TC Electronic",
+      "website": "https://www.tcelectronic.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "eastwest",
+      "name": "EastWest",
+      "website": "https://www.soundsonline.com/",
+      "aliases": ["East West", "EastWest Sounds", "East West Sounds"],
+      "namespaces": []
+    },
+    {
+      "id": "dear-reality",
+      "name": "Dear Reality",
+      "website": "https://www.dear-reality.com/",
+      "aliases": ["Dear Reality GmbH"],
+      "namespaces": []
+    },
+    {
+      "id": "ircam",
+      "name": "IRCAM",
+      "website": "https://www.ircam.fr/",
+      "aliases": ["Institut de Recherche et Coordination Acoustique/Musique"],
+      "namespaces": []
+    },
+    {
+      "id": "acon-digital",
+      "name": "Acon Digital",
+      "website": "https://acondigital.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "holoplot",
+      "name": "HOLOPLOT",
+      "website": "https://holoplot.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "auburn-sounds",
+      "name": "Auburn Sounds",
+      "website": "https://www.auburnsounds.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "native-instruments",
+      "name": "Native Instruments",
+      "website": "https://www.native-instruments.com/",
+      "aliases": ["Native Instruments GmbH"],
+      "namespaces": ["com.native-instruments", "com.nativeinstruments"]
+    },
+    {
+      "id": "arturia",
+      "name": "Arturia",
+      "website": "https://www.arturia.com/",
+      "aliases": [],
+      "namespaces": ["com.arturia"]
+    },
+    {
+      "id": "spectrasonics",
+      "name": "Spectrasonics",
+      "website": "https://www.spectrasonics.net/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "u-he",
+      "name": "u-he",
+      "website": "https://u-he.com/",
+      "aliases": ["Heckmann Audio"],
+      "namespaces": []
+    },
+    {
+      "id": "xfer-records",
+      "name": "Xfer Records",
+      "website": "https://xferrecords.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "korg",
+      "name": "Korg",
+      "website": "https://www.korg.com/",
+      "aliases": ["KORG Inc."],
+      "namespaces": []
+    },
+    {
+      "id": "roland",
+      "name": "Roland",
+      "website": "https://www.roland.com/",
+      "aliases": ["Roland Corporation"],
+      "namespaces": []
+    },
+    {
+      "id": "uvi",
+      "name": "UVI",
+      "website": "https://www.uvi.net/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "cherry-audio",
+      "name": "Cherry Audio",
+      "website": "https://cherryaudio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "gforce-software",
+      "name": "GForce Software",
+      "website": "https://www.gforcesoftware.com/",
+      "aliases": ["GForce Software Ltd"],
+      "namespaces": []
+    },
+    {
+      "id": "synapse-audio",
+      "name": "Synapse Audio",
+      "website": "https://www.synapse-audio.com/",
+      "aliases": ["Synapse Audio Software"],
+      "namespaces": []
+    },
+    {
+      "id": "reveal-sound",
+      "name": "Reveal Sound",
+      "website": "https://www.reveal-sound.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "lennardigital",
+      "name": "LennarDigital",
+      "website": "https://www.lennardigital.com/",
+      "aliases": ["Lennar Digital"],
+      "namespaces": []
+    },
+    {
+      "id": "kv331-audio",
+      "name": "KV331 Audio",
+      "website": "https://www.kv331audio.com/",
+      "aliases": ["KV331Audio"],
+      "namespaces": []
+    },
+    {
+      "id": "rob-papen",
+      "name": "Rob Papen",
+      "website": "https://www.robpapen.com/",
+      "aliases": ["Rob Papen Inspiration Soundware"],
+      "namespaces": []
+    },
+    {
+      "id": "waldorf-music",
+      "name": "Waldorf Music",
+      "website": "https://waldorfmusic.com/",
+      "aliases": ["Waldorf Music GmbH"],
+      "namespaces": []
+    },
+    {
+      "id": "tal-software",
+      "name": "TAL Software",
+      "website": "https://tal-software.com/",
+      "aliases": ["TAL-Software", "Togu Audio Line"],
+      "namespaces": []
+    },
+    {
+      "id": "applied-acoustics-systems",
+      "name": "Applied Acoustics Systems",
+      "website": "https://www.applied-acoustics.com/",
+      "aliases": ["Applied Acoustics Systems DVM"],
+      "namespaces": []
+    },
+    {
+      "id": "tracktion",
+      "name": "Tracktion",
+      "website": "https://www.tracktion.com/",
+      "aliases": ["Tracktion Software", "Tracktion Software Corporation"],
+      "namespaces": []
+    },
+    {
+      "id": "discodsp",
+      "name": "discoDSP",
+      "website": "https://www.discodsp.com/",
+      "aliases": ["disco DSP"],
+      "namespaces": []
+    },
+    {
+      "id": "full-bucket-music",
+      "name": "Full Bucket Music",
+      "website": "https://www.fullbucket.de/music/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "audio-damage",
+      "name": "Audio Damage",
+      "website": "https://www.audiodamage.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "madrona-labs",
+      "name": "Madrona Labs",
+      "website": "https://madronalabs.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "newfangled-audio",
+      "name": "Newfangled Audio",
+      "website": "https://www.newfangledaudio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "sonic-academy",
+      "name": "Sonic Academy",
+      "website": "https://www.sonicacademy.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "vengeance-sound",
+      "name": "Vengeance Sound",
+      "website": "https://www.vengeance-sound.com/",
+      "aliases": ["Vengeance-Sound"],
+      "namespaces": []
+    },
+    {
+      "id": "initial-audio",
+      "name": "Initial Audio",
+      "website": "https://initialaudio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "sampleson",
+      "name": "Sampleson",
+      "website": "https://sampleson.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "samples-from-mars",
+      "name": "Samples From Mars",
+      "website": "https://samplesfrommars.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "neural-dsp",
+      "name": "Neural DSP",
+      "website": "https://neuraldsp.com/",
+      "aliases": ["Neural DSP Technologies"],
+      "namespaces": []
+    },
+    {
+      "id": "positive-grid",
+      "name": "Positive Grid",
+      "website": "https://www.positivegrid.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "line-6",
+      "name": "Line 6",
+      "website": "https://line6.com/",
+      "aliases": ["Line6"],
+      "namespaces": []
+    },
+    {
+      "id": "stl-tones",
+      "name": "STL Tones",
+      "website": "https://www.stltones.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "bogren-digital",
+      "name": "Bogren Digital",
+      "website": "https://bogrendigital.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "ml-sound-lab",
+      "name": "ML Sound Lab",
+      "website": "https://ml-sound-lab.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "mercuriall-audio",
+      "name": "Mercuriall Audio",
+      "website": "https://mercuriall.com/",
+      "aliases": ["Mercuriall Audio Software"],
+      "namespaces": []
+    },
+    {
+      "id": "nembrini-audio",
+      "name": "Nembrini Audio",
+      "website": "https://www.nembriniaudio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "kuassa",
+      "name": "Kuassa",
+      "website": "https://www.kuassa.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "audio-assault",
+      "name": "Audio Assault",
+      "website": "https://audioassault.mx/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "aurora-dsp",
+      "name": "Aurora DSP",
+      "website": "https://auroradsp.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "lancaster-audio",
+      "name": "Lancaster Audio",
+      "website": "https://lancasteraudio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "two-notes-audio-engineering",
+      "name": "Two Notes Audio Engineering",
+      "website": "https://www.two-notes.com/",
+      "aliases": ["Two Notes"],
+      "namespaces": []
+    },
+    {
+      "id": "scuffham-amps",
+      "name": "Scuffham Amps",
+      "website": "https://www.scuffhamamps.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "ignite-amps",
+      "name": "Ignite Amps",
+      "website": "https://www.igniteamps.com/",
+      "aliases": ["IgniteAmps"],
+      "namespaces": []
+    },
+    {
+      "id": "tse-audio",
+      "name": "TSE Audio",
+      "website": "https://www.tseaudio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "antares",
+      "name": "Antares",
+      "website": "https://www.antarestech.com/",
+      "aliases": ["Antares Audio Technologies", "Antares Audio"],
+      "namespaces": []
+    },
+    {
+      "id": "celemony",
+      "name": "Celemony",
+      "website": "https://www.celemony.com/",
+      "aliases": ["Celemony Software"],
+      "namespaces": []
+    },
+    {
+      "id": "synchro-arts",
+      "name": "Synchro Arts",
+      "website": "https://www.synchroarts.com/",
+      "aliases": ["SynchroArts"],
+      "namespaces": []
+    },
+    {
+      "id": "sonible",
+      "name": "Sonible",
+      "website": "https://www.sonible.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "accentize",
+      "name": "Accentize",
+      "website": "https://www.accentize.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "supertone",
+      "name": "Supertone",
+      "website": "https://www.supertone.ai/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "crumplepop",
+      "name": "CrumplePop",
+      "website": "https://borisfx.com/products/crumplepop/",
+      "aliases": ["Crumple Pop"],
+      "namespaces": []
+    },
+    {
+      "id": "toontrack",
+      "name": "Toontrack",
+      "website": "https://www.toontrack.com/",
+      "aliases": ["Toontrack Music"],
+      "namespaces": []
+    },
+    {
+      "id": "steven-slate-drums",
+      "name": "Steven Slate Drums",
+      "website": "https://stevenslatedrums.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "bfd-drums",
+      "name": "BFD Drums",
+      "website": "https://www.bfddrums.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "getgood-drums",
+      "name": "GetGood Drums",
+      "website": "https://www.getgooddrums.com/",
+      "aliases": ["Get Good Drums"],
+      "namespaces": []
+    },
+    {
+      "id": "mixwave",
+      "name": "MixWave",
+      "website": "https://www.mixwave.com/",
+      "aliases": ["Mix Wave"],
+      "namespaces": []
+    },
+    {
+      "id": "drumforge",
+      "name": "Drumforge",
+      "website": "https://drumforge.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "spitfire-audio",
+      "name": "Spitfire Audio",
+      "website": "https://www.spitfireaudio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "orchestral-tools",
+      "name": "Orchestral Tools",
+      "website": "https://www.orchestraltools.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "vienna-symphonic-library",
+      "name": "Vienna Symphonic Library",
+      "website": "https://www.vsl.co.at/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "audio-imperia",
+      "name": "Audio Imperia",
+      "website": "https://www.audioimperia.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "heavyocity",
+      "name": "Heavyocity",
+      "website": "https://heavyocity.com/",
+      "aliases": ["Heavyocity Media"],
+      "namespaces": []
+    },
+    {
+      "id": "8dio",
+      "name": "8Dio",
+      "website": "https://8dio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "impact-soundworks",
+      "name": "Impact Soundworks",
+      "website": "https://impactsoundworks.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "best-service",
+      "name": "Best Service",
+      "website": "https://www.bestservice.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "projectsam",
+      "name": "ProjectSAM",
+      "website": "https://projectsam.com/",
+      "aliases": ["Project SAM"],
+      "namespaces": []
+    },
+    {
+      "id": "soniccouture",
+      "name": "Soniccouture",
+      "website": "https://www.soniccouture.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "modartt",
+      "name": "Modartt",
+      "website": "https://www.modartt.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "oeksound",
+      "name": "oeksound",
+      "website": "https://oeksound.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "sound-radix",
+      "name": "Sound Radix",
+      "website": "https://www.soundradix.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "leapwing-audio",
+      "name": "Leapwing Audio",
+      "website": "https://www.leapwingaudio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "mastering-the-mix",
+      "name": "Mastering The Mix",
+      "website": "https://www.masteringthemix.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "fuse-audio-labs",
+      "name": "Fuse Audio Labs",
+      "website": "https://fuseaudiolabs.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "audified",
+      "name": "Audified",
+      "website": "https://audified.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "harrison-audio",
+      "name": "Harrison Audio",
+      "website": "https://harrisonaudio.com/",
+      "aliases": ["Harrison Consoles"],
+      "namespaces": []
+    },
+    {
+      "id": "metric-halo",
+      "name": "Metric Halo",
+      "website": "https://mhsecure.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "crave-dsp",
+      "name": "Crave DSP",
+      "website": "https://cravedsp.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "three-body-technology",
+      "name": "Three-Body Technology",
+      "website": "https://www.threebodytech.com/",
+      "aliases": [
+        "Three Body Technology",
+        "Three-Body Tech",
+        "Three Body Tech"
+      ],
+      "namespaces": []
+    },
+    {
+      "id": "kush-audio",
+      "name": "Kush Audio",
+      "website": "https://thehouseofkush.com/",
+      "aliases": ["The House of Kush"],
+      "namespaces": []
+    },
+    {
+      "id": "sly-fi-digital",
+      "name": "Sly-Fi Digital",
+      "website": "https://www.slyfidigital.com/",
+      "aliases": ["Sly Fi Digital"],
+      "namespaces": []
+    },
+    {
+      "id": "empirical-labs",
+      "name": "Empirical Labs",
+      "website": "https://www.empiricallabs.com/",
+      "aliases": ["Empirical Labs Inc."],
+      "namespaces": []
+    },
+    {
+      "id": "klanghelm",
+      "name": "Klanghelm",
+      "website": "https://klanghelm.com/",
+      "aliases": ["Klanghelm Audio Plugins"],
+      "namespaces": []
+    },
+    {
+      "id": "variety-of-sound",
+      "name": "Variety of Sound",
+      "website": "https://varietyofsound.wordpress.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "airwindows",
+      "name": "Airwindows",
+      "website": "https://www.airwindows.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "analog-empire",
+      "name": "Analog Empire",
+      "website": null,
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "audio-ollie",
+      "name": "Audio Ollie",
+      "website": "https://www.audioollie.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "sample-logic",
+      "name": "Sample Logic",
+      "website": "https://www.samplelogic.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "soundiron",
+      "name": "Soundiron",
+      "website": "https://soundiron.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "strezov-sampling",
+      "name": "Strezov Sampling",
+      "website": "https://www.strezov-sampling.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "zero-g",
+      "name": "Zero-G",
+      "website": "https://zero-g.co.uk/",
+      "aliases": ["Zero G"],
+      "namespaces": []
+    },
+    {
+      "id": "audiobro",
+      "name": "Audiobro",
+      "website": "https://audiobro.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "orange-tree-samples",
+      "name": "Orange Tree Samples",
+      "website": "https://www.orangetreesamples.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "ample-sound",
+      "name": "Ample Sound",
+      "website": "https://www.amplesound.net/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "musiclab",
+      "name": "MusicLab",
+      "website": "https://www.musiclab.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "prominy",
+      "name": "Prominy",
+      "website": "https://prominy.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "submission-audio",
+      "name": "Submission Audio",
+      "website": "https://www.submissionaudio.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "solemn-tones",
+      "name": "Solemn Tones",
+      "website": "https://solemntones.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "spectre-digital",
+      "name": "Spectre Digital",
+      "website": "https://spectredigital.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "audio-modeling",
+      "name": "Audio Modeling",
+      "website": "https://audiomodeling.com/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "physical-audio",
+      "name": "Physical Audio",
+      "website": "https://physicalaudio.co.uk/",
+      "aliases": [],
+      "namespaces": []
+    },
+    {
+      "id": "rhizomatic-software",
+      "name": "Rhizomatic Software",
+      "website": "https://rhizomatic.fr/",
+      "aliases": ["Rhizomatic"],
+      "namespaces": []
+    },
+    {
+      "id": "fors",
+      "name": "Fors",
+      "website": "https://fors.fm/",
+      "aliases": [],
+      "namespaces": []
+    }
+  ],
+  "sourceEntries": [
+    {
+      "number": 1,
+      "label": "Universal Audio (UAD)",
+      "brandId": "universal-audio",
+      "note": "UAD is Universal Audio branding, not a separate publisher. Bare UA and UAD are not publisher aliases."
+    },
+    { "number": 2, "label": "Waves Audio", "brandId": "waves-audio" },
+    { "number": 3, "label": "FabFilter", "brandId": "fabfilter" },
+    { "number": 4, "label": "Softube", "brandId": "softube" },
+    {
+      "number": 5,
+      "label": "Plugin Alliance",
+      "brandId": "plugin-alliance",
+      "note": "Kept distinct from Brainworx, Lindell Audio, SPL and other affiliated brands; affiliation is not publisher identity."
+    },
+    { "number": 6, "label": "Brainworx", "brandId": "brainworx" },
+    {
+      "number": 7,
+      "label": "SSL (Solid State Logic)",
+      "brandId": "solid-state-logic",
+      "note": "Expanded to Solid State Logic; bare SSL is omitted as an ambiguous publisher alias."
+    },
+    { "number": 8, "label": "iZotope", "brandId": "izotope" },
+    { "number": 9, "label": "Slate Digital", "brandId": "slate-digital" },
+    { "number": 10, "label": "Acustica Audio", "brandId": "acustica-audio" },
+    { "number": 11, "label": "Sonnox", "brandId": "sonnox" },
+    { "number": 12, "label": "McDSP", "brandId": "mcdsp" },
+    { "number": 13, "label": "PSP Audioware", "brandId": "psp-audioware" },
+    {
+      "number": 14,
+      "label": "Tokyo Dawn Labs (TDR)",
+      "brandId": "tokyo-dawn-labs"
+    },
+    { "number": 15, "label": "DMG Audio", "brandId": "dmg-audio" },
+    { "number": 16, "label": "Tone Projects", "brandId": "tone-projects" },
+    { "number": 17, "label": "Pulsar Audio", "brandId": "pulsar-audio" },
+    {
+      "number": 18,
+      "label": "Black Rooster Audio",
+      "brandId": "black-rooster-audio"
+    },
+    { "number": 19, "label": "Overloud", "brandId": "overloud" },
+    { "number": 20, "label": "IK Multimedia", "brandId": "ik-multimedia" },
+    { "number": 21, "label": "HOFA-Plugins", "brandId": "hofa-plugins" },
+    { "number": 22, "label": "MAAT", "brandId": "maat" },
+    { "number": 23, "label": "NUGEN Audio", "brandId": "nugen-audio" },
+    { "number": 24, "label": "Flux::", "brandId": "flux" },
+    { "number": 25, "label": "A.O.M.", "brandId": "aom" },
+    { "number": 26, "label": "TBProAudio", "brandId": "tbproaudio" },
+    { "number": 27, "label": "ToneBoosters", "brandId": "toneboosters" },
+    { "number": 28, "label": "Voxengo", "brandId": "voxengo" },
+    { "number": 29, "label": "MeldaProduction", "brandId": "meldaproduction" },
+    { "number": 30, "label": "DDMF", "brandId": "ddmf" },
+    { "number": 31, "label": "Sonimus", "brandId": "sonimus" },
+    {
+      "number": 32,
+      "label": "Analog Obsession",
+      "brandId": "analog-obsession",
+      "note": "Uses the developer's official Patreon page rather than an unverified standalone domain."
+    },
+    { "number": 33, "label": "Kiive Audio", "brandId": "kiive-audio" },
+    { "number": 34, "label": "Lindell Audio", "brandId": "lindell-audio" },
+    { "number": 35, "label": "Vertigo Sound", "brandId": "vertigo-sound" },
+    { "number": 36, "label": "SPL", "brandId": "spl" },
+    { "number": 37, "label": "elysia", "brandId": "elysia" },
+    { "number": 38, "label": "Bettermaker", "brandId": "bettermaker" },
+    { "number": 39, "label": "Dangerous Music", "brandId": "dangerous-music" },
+    { "number": 40, "label": "Kazrog", "brandId": "kazrog" },
+    { "number": 41, "label": "Soundtoys", "brandId": "soundtoys" },
+    { "number": 42, "label": "Eventide", "brandId": "eventide" },
+    { "number": 43, "label": "Valhalla DSP", "brandId": "valhalla-dsp" },
+    { "number": 44, "label": "Baby Audio", "brandId": "baby-audio" },
+    { "number": 45, "label": "D16 Group", "brandId": "d16-group" },
+    { "number": 46, "label": "AudioThing", "brandId": "audiothing" },
+    { "number": 47, "label": "Minimal Audio", "brandId": "minimal-audio" },
+    { "number": 48, "label": "Cableguys", "brandId": "cableguys" },
+    { "number": 49, "label": "Sugar Bytes", "brandId": "sugar-bytes" },
+    {
+      "number": 50,
+      "label": "Devious Machines",
+      "brandId": "devious-machines"
+    },
+    {
+      "number": 51,
+      "label": "Freakshow Industries",
+      "brandId": "freakshow-industries"
+    },
+    {
+      "number": 52,
+      "label": "Unfiltered Audio",
+      "brandId": "unfiltered-audio"
+    },
+    { "number": 53, "label": "Glitchmachines", "brandId": "glitchmachines" },
+    { "number": 54, "label": "Kilohearts", "brandId": "kilohearts" },
+    { "number": 55, "label": "Polyverse Music", "brandId": "polyverse-music" },
+    {
+      "number": 56,
+      "label": "Output",
+      "brandId": "output",
+      "note": "Generic brand name: require exact publisher metadata, not a product name, path or generic output field."
+    },
+    { "number": 57, "label": "Aberrant DSP", "brandId": "aberrant-dsp" },
+    { "number": 58, "label": "Goodhertz", "brandId": "goodhertz" },
+    { "number": 59, "label": "Denise Audio", "brandId": "denise-audio" },
+    { "number": 60, "label": "XLN Audio", "brandId": "xln-audio" },
+    { "number": 61, "label": "Cymatics", "brandId": "cymatics" },
+    { "number": 62, "label": "Wavesfactory", "brandId": "wavesfactory" },
+    { "number": 63, "label": "United Plugins", "brandId": "united-plugins" },
+    { "number": 64, "label": "Zynaptiq", "brandId": "zynaptiq" },
+    { "number": 65, "label": "Inear Display", "brandId": "inear-display" },
+    { "number": 66, "label": "Sinevibes", "brandId": "sinevibes" },
+    { "number": 67, "label": "HY-Plugins", "brandId": "hy-plugins" },
+    { "number": 68, "label": "Audiomodern", "brandId": "audiomodern" },
+    { "number": 69, "label": "UJAM", "brandId": "ujam" },
+    { "number": 70, "label": "Sound Particles", "brandId": "sound-particles" },
+    { "number": 71, "label": "LiquidSonics", "brandId": "liquidsonics" },
+    {
+      "number": 72,
+      "label": "Relab Development",
+      "brandId": "relab-development"
+    },
+    {
+      "number": 73,
+      "label": "Exponential Audio",
+      "brandId": "exponential-audio",
+      "note": "Historical brand kept distinct from iZotope; its official product information is hosted by iZotope."
+    },
+    { "number": 74, "label": "2CAudio", "brandId": "2caudio" },
+    { "number": 75, "label": "Audio Ease", "brandId": "audio-ease" },
+    { "number": 76, "label": "Lexicon", "brandId": "lexicon" },
+    { "number": 77, "label": "TC Electronic", "brandId": "tc-electronic" },
+    { "number": 78, "label": "EastWest", "brandId": "eastwest" },
+    { "number": 79, "label": "Dear Reality", "brandId": "dear-reality" },
+    {
+      "number": 80,
+      "label": "SPAT Revolution / FLUX::",
+      "brandId": "flux",
+      "note": "SPAT Revolution is a FLUX:: product, not a separate publisher; excluded from publisher aliases."
+    },
+    { "number": 81, "label": "IRCAM", "brandId": "ircam" },
+    { "number": 82, "label": "Acon Digital", "brandId": "acon-digital" },
+    {
+      "number": 83,
+      "label": "HOLOPLOT",
+      "brandId": "holoplot",
+      "note": "Spatial-audio technology company retained from the source; inclusion does not assert that it publishes a standalone VST plugin."
+    },
+    { "number": 84, "label": "Sound Particles", "brandId": "sound-particles" },
+    { "number": 85, "label": "Auburn Sounds", "brandId": "auburn-sounds" },
+    {
+      "number": 86,
+      "label": "Native Instruments",
+      "brandId": "native-instruments"
+    },
+    { "number": 87, "label": "Arturia", "brandId": "arturia" },
+    { "number": 88, "label": "Spectrasonics", "brandId": "spectrasonics" },
+    { "number": 89, "label": "u-he", "brandId": "u-he" },
+    { "number": 90, "label": "Xfer Records", "brandId": "xfer-records" },
+    { "number": 91, "label": "Korg", "brandId": "korg" },
+    { "number": 92, "label": "Roland", "brandId": "roland" },
+    { "number": 93, "label": "UVI", "brandId": "uvi" },
+    { "number": 94, "label": "Cherry Audio", "brandId": "cherry-audio" },
+    { "number": 95, "label": "GForce Software", "brandId": "gforce-software" },
+    { "number": 96, "label": "Synapse Audio", "brandId": "synapse-audio" },
+    { "number": 97, "label": "Reveal Sound", "brandId": "reveal-sound" },
+    { "number": 98, "label": "LennarDigital", "brandId": "lennardigital" },
+    { "number": 99, "label": "KV331 Audio", "brandId": "kv331-audio" },
+    { "number": 100, "label": "Rob Papen", "brandId": "rob-papen" },
+    { "number": 101, "label": "Waldorf Music", "brandId": "waldorf-music" },
+    { "number": 102, "label": "TAL Software", "brandId": "tal-software" },
+    {
+      "number": 103,
+      "label": "Applied Acoustics Systems",
+      "brandId": "applied-acoustics-systems"
+    },
+    { "number": 104, "label": "Tracktion", "brandId": "tracktion" },
+    { "number": 105, "label": "discoDSP", "brandId": "discodsp" },
+    {
+      "number": 106,
+      "label": "Full Bucket Music",
+      "brandId": "full-bucket-music"
+    },
+    { "number": 107, "label": "Audio Damage", "brandId": "audio-damage" },
+    { "number": 108, "label": "Madrona Labs", "brandId": "madrona-labs" },
+    {
+      "number": 109,
+      "label": "Newfangled Audio",
+      "brandId": "newfangled-audio"
+    },
+    { "number": 110, "label": "Sonic Academy", "brandId": "sonic-academy" },
+    {
+      "number": 111,
+      "label": "VPS / Vengeance Sound",
+      "brandId": "vengeance-sound",
+      "note": "VPS denotes Vengeance Producer Suite product branding; canonical publisher is Vengeance Sound, with no bare VPS publisher alias."
+    },
+    {
+      "number": 112,
+      "label": "Initial Audio",
+      "brandId": "initial-audio",
+      "note": "Use the full publisher name Initial Audio, never the standalone word Initial."
+    },
+    { "number": 113, "label": "Sampleson", "brandId": "sampleson" },
+    {
+      "number": 114,
+      "label": "Samples From Mars",
+      "brandId": "samples-from-mars"
+    },
+    { "number": 115, "label": "IK Multimedia", "brandId": "ik-multimedia" },
+    { "number": 116, "label": "Neural DSP", "brandId": "neural-dsp" },
+    { "number": 117, "label": "Positive Grid", "brandId": "positive-grid" },
+    { "number": 118, "label": "IK Multimedia", "brandId": "ik-multimedia" },
+    { "number": 119, "label": "Line 6", "brandId": "line-6" },
+    { "number": 120, "label": "STL Tones", "brandId": "stl-tones" },
+    { "number": 121, "label": "Bogren Digital", "brandId": "bogren-digital" },
+    { "number": 122, "label": "ML Sound Lab", "brandId": "ml-sound-lab" },
+    {
+      "number": 123,
+      "label": "Mercuriall Audio",
+      "brandId": "mercuriall-audio"
+    },
+    { "number": 124, "label": "Nembrini Audio", "brandId": "nembrini-audio" },
+    { "number": 125, "label": "Kuassa", "brandId": "kuassa" },
+    { "number": 126, "label": "Audio Assault", "brandId": "audio-assault" },
+    { "number": 127, "label": "Aurora DSP", "brandId": "aurora-dsp" },
+    { "number": 128, "label": "Lancaster Audio", "brandId": "lancaster-audio" },
+    {
+      "number": 129,
+      "label": "Two Notes Audio Engineering",
+      "brandId": "two-notes-audio-engineering"
+    },
+    { "number": 130, "label": "Scuffham Amps", "brandId": "scuffham-amps" },
+    {
+      "number": 131,
+      "label": "STL / Ignite Amps",
+      "brandId": "ignite-amps",
+      "note": "Ambiguous combined source label, mapped explicitly to independent Ignite Amps, not STL Tones. Neither STL nor the combined label is a publisher alias; STL Tones remains separate at row 120."
+    },
+    { "number": 132, "label": "TSE Audio", "brandId": "tse-audio" },
+    { "number": 133, "label": "Kazrog", "brandId": "kazrog" },
+    { "number": 134, "label": "Overloud", "brandId": "overloud" },
+    {
+      "number": 135,
+      "label": "Native Instruments",
+      "brandId": "native-instruments"
+    },
+    { "number": 136, "label": "Antares", "brandId": "antares" },
+    { "number": 137, "label": "Celemony", "brandId": "celemony" },
+    { "number": 138, "label": "Synchro Arts", "brandId": "synchro-arts" },
+    { "number": 139, "label": "Waves Audio", "brandId": "waves-audio" },
+    { "number": 140, "label": "iZotope", "brandId": "izotope" },
+    { "number": 141, "label": "Auburn Sounds", "brandId": "auburn-sounds" },
+    { "number": 142, "label": "Soundtoys", "brandId": "soundtoys" },
+    { "number": 143, "label": "Polyverse Music", "brandId": "polyverse-music" },
+    { "number": 144, "label": "Zynaptiq", "brandId": "zynaptiq" },
+    { "number": 145, "label": "Sonible", "brandId": "sonible" },
+    { "number": 146, "label": "Accentize", "brandId": "accentize" },
+    { "number": 147, "label": "Supertone", "brandId": "supertone" },
+    {
+      "number": 148,
+      "label": "CrumplePop",
+      "brandId": "crumplepop",
+      "note": "Official product page is hosted by Boris FX; the CrumplePop brand remains distinct."
+    },
+    { "number": 149, "label": "Wavesfactory", "brandId": "wavesfactory" },
+    { "number": 150, "label": "Baby Audio", "brandId": "baby-audio" },
+    { "number": 151, "label": "Toontrack", "brandId": "toontrack" },
+    { "number": 152, "label": "XLN Audio", "brandId": "xln-audio" },
+    {
+      "number": 153,
+      "label": "Steven Slate Drums",
+      "brandId": "steven-slate-drums"
+    },
+    { "number": 154, "label": "BFD Drums", "brandId": "bfd-drums" },
+    { "number": 155, "label": "GetGood Drums", "brandId": "getgood-drums" },
+    { "number": 156, "label": "MixWave", "brandId": "mixwave" },
+    { "number": 157, "label": "Drumforge", "brandId": "drumforge" },
+    { "number": 158, "label": "UJAM", "brandId": "ujam" },
+    { "number": 159, "label": "Spitfire Audio", "brandId": "spitfire-audio" },
+    {
+      "number": 160,
+      "label": "Orchestral Tools",
+      "brandId": "orchestral-tools"
+    },
+    {
+      "number": 161,
+      "label": "Vienna Symphonic Library",
+      "brandId": "vienna-symphonic-library"
+    },
+    { "number": 162, "label": "EastWest", "brandId": "eastwest" },
+    { "number": 163, "label": "Audio Imperia", "brandId": "audio-imperia" },
+    { "number": 164, "label": "Heavyocity", "brandId": "heavyocity" },
+    { "number": 165, "label": "8Dio", "brandId": "8dio" },
+    {
+      "number": 166,
+      "label": "Impact Soundworks",
+      "brandId": "impact-soundworks"
+    },
+    { "number": 167, "label": "Best Service", "brandId": "best-service" },
+    { "number": 168, "label": "ProjectSAM", "brandId": "projectsam" },
+    { "number": 169, "label": "Soniccouture", "brandId": "soniccouture" },
+    { "number": 170, "label": "Modartt", "brandId": "modartt" },
+    { "number": 171, "label": "oeksound", "brandId": "oeksound" },
+    { "number": 172, "label": "Sound Radix", "brandId": "sound-radix" },
+    {
+      "number": 173,
+      "label": "Auto-Align",
+      "brandId": "sound-radix",
+      "note": "Auto-Align is a Sound Radix product, not a publisher; excluded from publisher aliases."
+    },
+    { "number": 174, "label": "Leapwing Audio", "brandId": "leapwing-audio" },
+    {
+      "number": 175,
+      "label": "Mastering The Mix",
+      "brandId": "mastering-the-mix"
+    },
+    { "number": 176, "label": "Sonible", "brandId": "sonible" },
+    { "number": 177, "label": "Fuse Audio Labs", "brandId": "fuse-audio-labs" },
+    { "number": 178, "label": "Audified", "brandId": "audified" },
+    { "number": 179, "label": "Harrison Audio", "brandId": "harrison-audio" },
+    { "number": 180, "label": "Metric Halo", "brandId": "metric-halo" },
+    { "number": 181, "label": "Crave DSP", "brandId": "crave-dsp" },
+    {
+      "number": 182,
+      "label": "Three-Body Technology",
+      "brandId": "three-body-technology"
+    },
+    { "number": 183, "label": "Kush Audio", "brandId": "kush-audio" },
+    { "number": 184, "label": "Sly-Fi Digital", "brandId": "sly-fi-digital" },
+    { "number": 185, "label": "Empirical Labs", "brandId": "empirical-labs" },
+    { "number": 186, "label": "Klanghelm", "brandId": "klanghelm" },
+    {
+      "number": 187,
+      "label": "Tokyo Dawn Records",
+      "brandId": "tokyo-dawn-labs",
+      "note": "Normalized with Tokyo Dawn Labs under the canonical Tokyo Dawn Labs (TDR) brand."
+    },
+    {
+      "number": 188,
+      "label": "Variety of Sound",
+      "brandId": "variety-of-sound"
+    },
+    { "number": 189, "label": "Airwindows", "brandId": "airwindows" },
+    {
+      "number": 190,
+      "label": "Analog Empire",
+      "brandId": "analog-empire",
+      "note": "Unresolved: no sufficiently reliable official publisher domain identified. Website is null; source label retained without asserting an independent publisher or guessing a domain."
+    },
+    { "number": 191, "label": "Audio Ollie", "brandId": "audio-ollie" },
+    { "number": 192, "label": "Sampleson", "brandId": "sampleson" },
+    { "number": 193, "label": "Sample Logic", "brandId": "sample-logic" },
+    { "number": 194, "label": "Soundiron", "brandId": "soundiron" },
+    {
+      "number": 195,
+      "label": "Strezov Sampling",
+      "brandId": "strezov-sampling"
+    },
+    { "number": 196, "label": "Zero-G", "brandId": "zero-g" },
+    { "number": 197, "label": "Audiobro", "brandId": "audiobro" },
+    {
+      "number": 198,
+      "label": "Orange Tree Samples",
+      "brandId": "orange-tree-samples"
+    },
+    { "number": 199, "label": "Ample Sound", "brandId": "ample-sound" },
+    { "number": 200, "label": "MusicLab", "brandId": "musiclab" },
+    { "number": 201, "label": "Prominy", "brandId": "prominy" },
+    {
+      "number": 202,
+      "label": "Submission Audio",
+      "brandId": "submission-audio"
+    },
+    { "number": 203, "label": "Solemn Tones", "brandId": "solemn-tones" },
+    { "number": 204, "label": "Spectre Digital", "brandId": "spectre-digital" },
+    { "number": 205, "label": "Audio Modeling", "brandId": "audio-modeling" },
+    {
+      "number": 206,
+      "label": "SWAM",
+      "brandId": "audio-modeling",
+      "note": "SWAM is Audio Modeling's instrument technology/product family, not a publisher; excluded from publisher aliases."
+    },
+    { "number": 207, "label": "Physical Audio", "brandId": "physical-audio" },
+    {
+      "number": 208,
+      "label": "Rhizomatic Software",
+      "brandId": "rhizomatic-software"
+    },
+    { "number": 209, "label": "Fors", "brandId": "fors" },
+    { "number": 210, "label": "Sugar Bytes", "brandId": "sugar-bytes" }
+  ]
+}
