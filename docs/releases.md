@@ -2,6 +2,8 @@
 
 Download packages from the [GitHub Releases page](https://github.com/antinmaze/audio-plugins-manager/releases). The repository is private: downloading requires GitHub access to this repository.
 
+Version **0.1.2** includes the [security remediations](security-remediation.md). Choose its assets when available in the release list rather than the older 0.1.1 preview. Optional Developer ID/Keychain-profile signing is supported, but these preview artifacts remain ad-hoc because no valid identity is installed on the build workstation.
+
 ## Supported platforms
 
 - **Apple Silicon Macs (M1 and later):** choose the `macOS-arm64.dmg` asset.
@@ -31,11 +33,18 @@ On macOS with Node.js 22.13 or later:
 
 For a single architecture, use `npm run make -- --platform=darwin --arch=arm64` (or `x64`), followed by `npm run release:assets -- arm64` (or `x64`). Cross-building an x64 bundle on Apple Silicon does not test its runtime behavior on Intel hardware.
 
-Signing errors fail packaging rather than silently publishing an invalid bundle. The existing Electron security fuses, ASAR integrity checks, renderer sandbox and IPC restrictions remain enabled. This build requires no signing secrets and does not perform notarization.
+Signing errors fail packaging rather than silently publishing an invalid bundle. The existing Electron security fuses, ASAR integrity checks, renderer sandbox and IPC restrictions remain enabled. The default preview build requires no signing secrets and does not perform notarization. See the [Developer ID configuration](security-remediation.md#developer-id-and-apple-notarization) for the separately provisioned signing path.
 
 The **Build macOS downloads** GitHub Actions workflow can be started manually to build both architectures with a clean locked dependency installation. It uploads workflow artifacts; it does not automatically publish a release or claim that an Intel build was runtime-tested on native Intel hardware. To publish, create a release for a verified merged commit and attach the staged files, checksums and truthful platform/signing notes. Keep a draft until all expected assets have uploaded.
 
-## Version 0.1.1 verification
+## Version 0.1.2 verification
+
+- Clean locked installation, **3,399 tests** (including **594 selected security tests**), TypeScript and lint passed.
+- Both Mac architectures build as DMG and ZIP. Native security checks on Apple Silicon pass all seven selected observations; the previous three runtime findings are not reproduced. These checks are not an OWASP certification.
+- Electron is updated to **45.8.3**. The full npm audit reports **one high-severity development dependency entry (`tar`)**, down from 27; the remaining prerequisite and signing limitations are documented in the [remediation follow-up](security-remediation.md).
+- Intel packages are cross-built, not runtime-tested on native Intel hardware. This remains a non-notarized preview for macOS 13+.
+
+## Version 0.1.1 verification (historical)
 
 - Clean `npm ci`, all **3,290 tests**, TypeScript checks and lint passed on the release workstation.
 - Both architectures built successfully. Both application bundles passed strict recursive signature verification; both DMGs and ZIP archives passed integrity checks. Packaged ASAR contents include the inventory worker and exclude source files, test reports and the development runtime.

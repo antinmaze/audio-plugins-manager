@@ -6,6 +6,7 @@ import { FusesPlugin } from '@electron-forge/plugin-fuses';
 import { FuseV1Options, FuseVersion } from '@electron/fuses';
 import { prepareMacOSRuntime } from './scripts/prepare-macos-runtime.mjs';
 import { ignorePackagedFile } from './scripts/package-files.mjs';
+import { macosSigningConfiguration } from './scripts/macos-signing.mjs';
 
 class AudioPluginsVitePlugin extends VitePlugin {
   async startLogic({ dir }: StartOptions): Promise<string> {
@@ -24,18 +25,9 @@ const config: ForgeConfig = {
     asar: true,
     ignore: ignorePackagedFile,
     darwinDarkModeSupport: true,
-    // This preview has no Developer ID certificate or notarization credentials.
-    // Ad-hoc signing preserves bundle integrity but is not Apple trust approval.
-    osxSign: {
-      identity: '-',
-      identityValidation: false,
-      continueOnError: false,
-      preAutoEntitlements: false,
-      preEmbedProvisioningProfile: false,
-      // Hardened Runtime library validation requires a real signing Team ID.
-      // Do not claim Developer ID protections for this ad-hoc preview.
-      optionsForFile: () => ({ hardenedRuntime: false, timestamp: 'none' }),
-    },
+    // Explicit Developer ID / Keychain-profile configuration enables trusted
+    // distribution; without it, this remains a clearly labelled ad-hoc preview.
+    ...macosSigningConfiguration(),
   },
   rebuildConfig: {},
   makers: [new MakerDMG({ format: 'ULFO' }), new MakerZIP({}, ['darwin'])],

@@ -1,4 +1,12 @@
-import { app, BrowserWindow, dialog, ipcMain, Menu } from 'electron';
+import {
+  app,
+  BrowserWindow,
+  dialog,
+  ipcMain,
+  Menu,
+  protocol,
+  session,
+} from 'electron';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import started from 'electron-squirrel-startup';
@@ -12,6 +20,13 @@ import {
   createApplicationMenu,
 } from './main/application-branding';
 import { APPLICATION_NAME } from './shared/application-name';
+import {
+  isTrustedRenderer,
+  rendererDocumentUrl,
+  RENDERER_SCHEME,
+  trustRenderer,
+} from './main/security/renderer-policy';
+import { createRendererHandler } from './main/security/renderer-protocol';
 import type {
   TrashBatchResult,
   TrashProgress,
@@ -34,26 +49,23 @@ const trash = new PluginTrash(
 );
 let operationBusy = false;
 
-const allowedOrigins = new Set([
-  'file://',
-  'http://localhost:5173',
-  'http://localhost:3000',
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: RENDERER_SCHEME,
+    privileges: {
+      standard: true,
+      secure: true,
+      supportFetchAPI: true,
+      corsEnabled: true,
+    },
+  },
 ]);
-
-function validateSender(event: Electron.IpcMainInvokeEvent): boolean {
-  const frame = event.senderFrame;
-  return Boolean(
-    frame &&
-    frame === event.sender.mainFrame &&
-    allowedOrigins.has(frame.origin),
-  );
-}
 
 function authorize(
   event: Electron.IpcMainInvokeEvent,
   ...request: [unknown?]
 ): void {
-  if (!validateSender(event)) throw new Error('Unauthorized IPC sender');
+  if (!isTrustedRenderer(event)) throw new Error('Unauthorized IPC sender');
   const [requestId] = request;
   if (
     request.length > 0 &&
@@ -99,6 +111,12 @@ async function confirmOperation(
 }
 
 function createWindow(): void {
+  const documentUrl = rendererDocumentUrl(
+    app.isPackaged,
+    typeof MAIN_WINDOW_VITE_DEV_SERVER_URL === 'undefined'
+      ? undefined
+      : MAIN_WINDOW_VITE_DEV_SERVER_URL,
+  );
   const mainWindow = new BrowserWindow({
     title: APPLICATION_NAME,
     width: 1120,
@@ -117,23 +135,24 @@ function createWindow(): void {
     },
   });
 
+  trustRenderer(mainWindow.webContents, documentUrl);
   mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   mainWindow.webContents.on('will-navigate', (event, navigationUrl) => {
-    const expectedOrigin = 'file://';
-    if (!navigationUrl.startsWith(expectedOrigin)) event.preventDefault();
+    if ((event.url ?? navigationUrl) !== documentUrl) event.preventDefault();
   });
+  mainWindow.webContents.on('will-frame-navigate', (event) => {
+    if (!event.isMainFrame || event.url !== documentUrl) event.preventDefault();
+  });
+  mainWindow.webContents.on('will-redirect', (event) => {
+    if (!event.isMainFrame || event.url !== documentUrl) event.preventDefault();
+  });
+  mainWindow.webContents.on('will-attach-webview', (event) =>
+    event.preventDefault(),
+  );
 
   loadInterface(
     mainWindow,
-    () =>
-      MAIN_WINDOW_VITE_DEV_SERVER_URL
-        ? mainWindow.loadURL(MAIN_WINDOW_VITE_DEV_SERVER_URL)
-        : mainWindow.loadFile(
-            path.join(
-              __dirname,
-              `../renderer/${MAIN_WINDOW_VITE_NAME}/index.html`,
-            ),
-          ),
+    () => mainWindow.loadURL(documentUrl),
     async (problem, detail) => {
       console.error(`Interface ${problem} failure:`, detail);
       const result = await dialog.showMessageBox(mainWindow, {
@@ -297,6 +316,17 @@ for (const channel of ['trash:move', 'trash:restore', 'trash:empty'] as const) {
 app.enableSandbox();
 
 app.whenReady().then(async () => {
+  // Inventory needs no browser device, location, notification or file-picker grants.
+  session.defaultSession.setPermissionCheckHandler(() => false);
+  session.defaultSession.setPermissionRequestHandler(
+    (_contents, _permission, callback) => callback(false),
+  );
+  protocol.handle(
+    RENDERER_SCHEME,
+    createRendererHandler(
+      path.join(__dirname, `../renderer/${MAIN_WINDOW_VITE_NAME}`),
+    ),
+  );
   await fs.mkdir(app.getPath('userData'), { recursive: true });
   app.setAboutPanelOptions({
     applicationName: APPLICATION_NAME,

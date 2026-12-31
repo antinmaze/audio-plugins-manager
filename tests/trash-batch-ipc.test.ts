@@ -75,6 +75,7 @@ vi.mock('electron', () => ({
   BrowserWindow,
   dialog,
   ipcMain,
+  protocol: { registerSchemesAsPrivileged: vi.fn() },
   Menu: { buildFromTemplate: vi.fn(), setApplicationMenu: vi.fn() },
 }));
 // Keep this fail-closed IPC fixture out of the real application profile.
@@ -173,9 +174,13 @@ const progress: TrashProgress = {
   currentName: plugins[0].name,
 };
 
-function makeEvent(origin = 'file://') {
-  const frame: { origin?: string } = { origin };
-  return {
+let trustFixture: typeof import('../src/main/security/renderer-policy').trustRenderer;
+function makeEvent(origin = 'audioplugins://app') {
+  const frame: { origin?: string; url: string } = {
+    origin,
+    url: 'audioplugins://app/index.html',
+  };
+  const event = {
     senderFrame: frame,
     sender: {
       mainFrame: frame,
@@ -183,6 +188,8 @@ function makeEvent(origin = 'file://') {
       send: vi.fn(),
     },
   };
+  trustFixture(event.sender, 'audioplugins://app/index.html');
+  return event;
 }
 
 function invoke(channel: string, event: unknown, ...args: unknown[]) {
@@ -306,6 +313,8 @@ describe('registered trash:move-many main-process IPC handler', () => {
     mkdir.mockRejectedValue(new Error('Filesystem setup must not run'));
 
     await import('../src/main');
+    trustFixture = (await import('../src/main/security/renderer-policy'))
+      .trustRenderer;
   });
 
   afterEach(() => {
@@ -358,7 +367,10 @@ describe('registered trash:move-many main-process IPC handler', () => {
       if (kind === 'missing frame') senderFrame = undefined;
       if (kind === 'null frame') senderFrame = null;
       if (kind === 'allowed-origin subframe')
-        senderFrame = { origin: 'file://' };
+        senderFrame = {
+          origin: 'audioplugins://app',
+          url: 'audioplugins://app/index.html',
+        };
 
       await expect(invokeBatch({ ...event, senderFrame })).rejects.toThrow(
         'Unauthorized IPC sender',
@@ -379,7 +391,7 @@ describe('registered trash:move-many main-process IPC handler', () => {
       expectNoServiceCalls();
     });
 
-    it.each(['file://', 'http://localhost:5173', 'http://localhost:3000'])(
+    it.each(['audioplugins://app'])(
       'accepts the exact allowed main-frame origin %s',
       async (origin) => {
         await expect(invokeBatch(makeEvent(origin))).resolves.toBe(batchResult);
@@ -608,8 +620,8 @@ describe('registered trash:move-many main-process IPC handler', () => {
             path: `/batch-ipc-fixtures/exact paths/Selected-${String(index + 1).padStart(2, '0')}.bundle`,
           };
         });
-        trash.getCandidate.mockImplementation(
-          (id) => selected.find((plugin) => plugin.id === id)!,
+        trash.getCandidate.mockImplementation((id) =>
+          selected.find((plugin) => plugin.id === id)!,
         );
 
         await invokeBatch(
@@ -765,15 +777,17 @@ describe('registered trash:move-many main-process IPC handler', () => {
         ['trash:progress', { requestId: 42, progress: complete }],
       ]);
       expect(unrelated.sender.send).not.toHaveBeenCalled();
-      expect(first.sender.isDestroyed).toHaveBeenCalledTimes(3);
-      expect(second.sender.isDestroyed).toHaveBeenCalledTimes(2);
+      expect(first.sender.isDestroyed).toHaveBeenCalledTimes(4);
+      expect(second.sender.isDestroyed).toHaveBeenCalledTimes(3);
     });
 
     it.each([true, false])(
-      'checks destruction for every progress update (initially destroyed: %s)',
+      'checks destruction after authorization for every progress update (destroyed before first update: %s)',
       async (initiallyDestroyed) => {
         const event = makeEvent();
-        event.sender.isDestroyed.mockReturnValue(initiallyDestroyed);
+        event.sender.isDestroyed
+          .mockReturnValueOnce(false)
+          .mockReturnValue(initiallyDestroyed);
         trash.moveMany.mockImplementation(async (_ids, onProgress) => {
           onProgress?.(progress);
           event.sender.isDestroyed.mockReturnValue(true);
@@ -783,7 +797,7 @@ describe('registered trash:move-many main-process IPC handler', () => {
 
         await expect(invokeBatch(event, 99)).resolves.toBe(batchResult);
 
-        expect(event.sender.isDestroyed).toHaveBeenCalledTimes(2);
+        expect(event.sender.isDestroyed).toHaveBeenCalledTimes(3);
         if (initiallyDestroyed)
           expect(event.sender.send).not.toHaveBeenCalled();
         else
