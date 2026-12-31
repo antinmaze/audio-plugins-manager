@@ -2,6 +2,10 @@
 
 For installable DMG/ZIP downloads, supported Mac architectures and the preview's signing limitations, see [Releases and installation](releases.md).
 
+For reproducible security checks, the tested OWASP/Electron scope and remaining findings, see the [OWASP-oriented security assessment](owasp-security-audit.md).
+
+The [0.1.2 remediation follow-up](security-remediation.md) records the confined renderer protocol, exact-document IPC policy, default-deny browser permissions, dependency updates and remaining prerequisites.
+
 The application is named **AudioPlugins Manager**. Its macOS application menu is **AudioPlugins**, with native About, Services, Hide and Quit actions. The original `Audio Plugin Manager` user-data directory is deliberately retained so the rename does not abandon existing preferences, Chromium data or the internal Trash vault. The profile is configured before the single-instance lock and window creation.
 
 The sidebar logo also reads **AudioPlugins / Manager**. macOS's menu-bar application name comes from the native bundle's property list, not just Electron's JavaScript menu or `app.setName()`. The Vite/Forge development launcher therefore uses a cached, locally re-signed copy of Electron under `.vite/dev-runtime`, whose `CFBundleName` and `CFBundleDisplayName` are **AudioPlugins**. The installed Electron dependency is never modified. Packaging sets those same native names while the product filename and window title remain **AudioPlugins Manager**. The application name was verified with AppKit's `NSRunningApplication.localizedName`, rather than only inspecting JavaScript menu objects.

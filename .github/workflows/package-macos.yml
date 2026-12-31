@@ -27,6 +27,9 @@ jobs:
         run: npm test && npm run typecheck && npm run lint
       - name: Build DMG and ZIP
         run: npm run make -- --platform=darwin --arch=${{ matrix.arch }}
+      - name: Verify native security controls on matching runner architecture
+        if: ${{ (runner.arch == 'ARM64' && matrix.arch == 'arm64') || (runner.arch == 'X64' && matrix.arch == 'x64') }}
+        run: npm run test:security:runtime -- "out/AudioPlugins Manager-darwin-${{ matrix.arch }}/AudioPlugins Manager.app/Contents/MacOS/AudioPlugins Manager"
       - name: Verify ad-hoc bundle signature and disk image
         run: |
           VERSION=$(node -p "require('./package.json').version")

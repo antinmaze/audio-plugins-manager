@@ -161,6 +161,42 @@ describe('inventory progress bridge', () => {
     expect(ipcRenderer.on).not.toHaveBeenCalled();
   });
 
+  it('exposes only the six named application capabilities, never raw IPC', () => {
+    expect(contextBridge.exposeInMainWorld).toHaveBeenCalledTimes(1);
+    expect(contextBridge.exposeInMainWorld.mock.calls[0][0]).toBe(
+      'pluginManager',
+    );
+    expect(Object.keys(api).sort()).toEqual([
+      'emptyTrash',
+      'listTrash',
+      'moveManyToTrash',
+      'moveToTrash',
+      'restoreFromTrash',
+      'scanInventory',
+    ]);
+    for (const method of Object.values(api))
+      expect(typeof method).toBe('function');
+  });
+
+  it.each(['scan', 'mutation'] as const)(
+    'never forwards the privileged Electron event to a %s callback',
+    async (kind) => {
+      const callback = vi.fn();
+      const event = { sender: { invoke: vi.fn(), send: vi.fn() } };
+      ipcRenderer.invoke.mockImplementation(
+        async (_channel: string, requestId: number) => {
+          const listener = ipcRenderer.on.mock.calls.at(-1)![1];
+          listener(event, { requestId, progress });
+          return null;
+        },
+      );
+      if (kind === 'scan') await api.scanInventory(callback);
+      else await api.moveToTrash('unregistered-fixture', callback);
+      expect(callback).toHaveBeenCalledExactlyOnceWith(progress);
+      expect(callback.mock.calls[0]).not.toContain(event);
+    },
+  );
+
   it('sends a selected ID snapshot over a fixed batch channel and cleans correlated progress', async () => {
     const callback = vi.fn();
     const result = {

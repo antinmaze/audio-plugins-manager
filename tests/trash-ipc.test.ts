@@ -81,6 +81,7 @@ vi.mock('electron', () => ({
   BrowserWindow,
   dialog,
   ipcMain,
+  protocol: { registerSchemesAsPrivileged: vi.fn() },
   Menu: { buildFromTemplate: vi.fn(), setApplicationMenu: vi.fn() },
 }));
 // Profile creation is verified with real temp files in application-branding tests.
@@ -170,9 +171,13 @@ function makeEntry(overrides: Partial<TrashEntry> = {}): TrashEntry {
   };
 }
 
-function makeEvent(origin = 'file://') {
-  const frame: { origin?: string } = { origin };
-  return {
+let trustFixture: typeof import('../src/main/security/renderer-policy').trustRenderer;
+function makeEvent(origin = 'audioplugins://app') {
+  const frame: { origin?: string; url: string } = {
+    origin,
+    url: 'audioplugins://app/index.html',
+  };
+  const event = {
     senderFrame: frame,
     sender: {
       mainFrame: frame,
@@ -180,6 +185,8 @@ function makeEvent(origin = 'file://') {
       send: vi.fn(),
     },
   };
+  trustFixture(event.sender, 'audioplugins://app/index.html');
+  return event;
 }
 
 function invoke(channel: Channel, event: unknown, ...args: unknown[]) {
@@ -271,6 +278,8 @@ describe('registered main-process Trash IPC handlers', () => {
     mkdir.mockRejectedValue(new Error('Filesystem setup must not run'));
 
     await import('../src/main');
+    trustFixture = (await import('../src/main/security/renderer-policy'))
+      .trustRenderer;
   });
 
   afterEach(() => {
@@ -315,7 +324,10 @@ describe('registered main-process Trash IPC handlers', () => {
       if (kind === 'missing frame') senderFrame = undefined;
       if (kind === 'null frame') senderFrame = null;
       if (kind === 'subframe with allowed origin')
-        senderFrame = { origin: 'file://' };
+        senderFrame = {
+          origin: 'audioplugins://app',
+          url: 'audioplugins://app/index.html',
+        };
 
       await expect(
         invoke(channel, { ...event, senderFrame }, 1, targetId(channel)),
@@ -326,7 +338,7 @@ describe('registered main-process Trash IPC handlers', () => {
     });
   });
 
-  it.each(['file://', 'http://localhost:5173', 'http://localhost:3000'])(
+  it.each(['audioplugins://app'])(
     'accepts the exact allowed main-frame origin %s',
     async (origin) => {
       await expect(invoke('trash:list', makeEvent(origin))).resolves.toEqual({
@@ -334,6 +346,32 @@ describe('registered main-process Trash IPC handlers', () => {
         warnings: [],
       });
       expect(trash.list).toHaveBeenCalledExactlyOnceWith();
+    },
+  );
+
+  it.each(['file://', 'http://localhost:5173', 'http://localhost:3000'])(
+    'rejects formerly trusted origin %s on every channel before service access',
+    async (origin) => {
+      for (const channel of [...channels, 'trash:move-many'] as const) {
+        await expect(
+          handlers.get(channel)!(makeEvent(origin), 1, plugin.id),
+        ).rejects.toThrow('Unauthorized IPC sender');
+      }
+      expectNoServiceCalls();
+    },
+  );
+
+  it.each(['file:///tmp/other.html', 'audioplugins://app/other.html'])(
+    'rejects a registered owner after its main document changes to %s',
+    async (url) => {
+      const event = makeEvent();
+      event.senderFrame.url = url;
+      for (const handler of handlers.values()) {
+        await expect(handler(event, 1, plugin.id)).rejects.toThrow(
+          'Unauthorized IPC sender',
+        );
+      }
+      expectNoServiceCalls();
     },
   );
 
@@ -660,12 +698,12 @@ describe('registered main-process Trash IPC handlers', () => {
       expect(unrelated.sender.send).not.toHaveBeenCalled();
     });
 
-    it('never sends progress to a destroyed sender', async () => {
+    it('never sends progress after an authorized sender is destroyed', async () => {
       emitServiceProgress();
       const event = makeEvent();
-      event.sender.isDestroyed.mockReturnValue(true);
+      event.sender.isDestroyed.mockReturnValueOnce(false).mockReturnValue(true);
       await invoke(channel, event, 99, targetId(channel));
-      expect(event.sender.isDestroyed).toHaveBeenCalledExactlyOnceWith();
+      expect(event.sender.isDestroyed).toHaveBeenCalledTimes(2);
       expect(event.sender.send).not.toHaveBeenCalled();
     });
   });

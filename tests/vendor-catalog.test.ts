@@ -320,7 +320,7 @@ function expectPng(bytes: Buffer): void {
   expect(bytes[27]).toBe(0);
   expect([0, 1]).toContain(bytes[28]);
   const chunks: string[] = [];
-  for (let offset = 8; offset < bytes.length; ) {
+  for (let offset = 8; offset < bytes.length;) {
     expect(bytes.length - offset).toBeGreaterThanOrEqual(12);
     const length = bytes.readUInt32BE(offset);
     expect(offset + length + 12).toBeLessThanOrEqual(bytes.length);
