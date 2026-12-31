@@ -6,10 +6,10 @@
   display: grid;
   place-items: center;
   padding: 48px 32px;
-  background: #faf9f6;
-  color: #292b28;
+  background: #ffffff;
+  color: #252930;
   font:
-    13px/1.8 -apple-system,
+    13px/1.65 -apple-system,
     BlinkMacSystemFont,
     sans-serif;
 }
@@ -21,34 +21,34 @@
   width: min(460px, 100%);
 }
 .startup-label {
-  margin: 0 0 20px;
-  color: #6d7069;
-  font-size: 11px;
+  margin: 0 0 16px;
+  color: #626973;
+  font-size: 12px;
 }
 .startup h1 {
   margin: 0 0 12px;
-  font-size: 25px;
-  letter-spacing: -0.5px;
-  font-weight: 550;
+  font-size: 22px;
+  letter-spacing: -0.4px;
+  font-weight: 600;
 }
 .startup p {
   margin: 10px 0;
 }
 .startup-detail {
   overflow-wrap: anywhere;
-  color: #923e2b;
+  color: #a42f39;
 }
 .startup button {
   margin-top: 15px;
   padding: 8px 14px;
-  border: 0;
-  border-radius: 4px;
-  background: #292b28;
-  color: #faf9f6;
+  border: 1px solid #2364a8;
+  border-radius: 6px;
+  background: #2364a8;
+  color: #ffffff;
   font: inherit;
   cursor: pointer;
 }
 .startup button:focus-visible {
-  outline: 2px solid #aa452c;
+  outline: 2px solid #2364a8;
   outline-offset: 3px;
 }

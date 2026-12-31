@@ -59,7 +59,7 @@ const columns: [SortColumn, string][] = [
 document.querySelector<HTMLElement>('#app')!.innerHTML = `
   <div class="titlebar"><span>${APPLICATION_NAME}</span></div>
   <aside class="sidebar" aria-label="Library navigation">
-    <div class="brand">${icon('sliders')}<span>AudioPlugins<br /><strong>Manager</strong><span class="brand-caption">LOCAL AUDIO INVENTORY</span></span></div>
+    <div class="brand">${icon('sliders')}<span>AudioPlugins<strong>Manager</strong></span></div>
     <nav aria-label="Plugin formats">
       <p class="section-label">Library</p>
       <button class="nav-item active" type="button" data-format="all" aria-pressed="true">
@@ -75,21 +75,21 @@ document.querySelector<HTMLElement>('#app')!.innerHTML = `
       `,
         )
         .join('')}
-      <p class="section-label formats-label">Recovery</p>
+      <p class="section-label formats-label">Storage</p>
       <button id="trash-nav" class="nav-item" type="button" aria-pressed="false">${icon('trash')}<span>Internal Trash</span><span id="trash-count" class="nav-count">—</span></button>
     </nav>
-    <div class="sidebar-note">${icon('info')}<p>Scans are read-only.<br /><span>Removed bundles stay restorable<br />until you empty internal Trash.</span></p></div>
+    <div class="sidebar-note">${icon('info')}<p>Scanning never changes files.<span>Removed bundles can be restored until internal Trash is emptied.</span></p></div>
     <div class="sidebar-footer"><span class="local-indicator" aria-hidden="true"></span>On this Mac</div>
   </aside>
 
   <main class="content">
     <header class="toolbar">
-      <div><p class="eyebrow">Library / <span id="breadcrumb">All formats</span></p><h1 id="page-title">All plugins</h1><p id="inventory-summary" class="inventory-summary">A local overview of your audio tools.</p></div>
+      <div><h1 id="page-title">All plugins</h1><p id="inventory-summary" class="inventory-summary">Audio Units, VST, AAX and CLAP on this Mac</p></div>
       <button id="scan-button" class="primary-button" type="button">${icon('scan')}<span>Scan this Mac</span></button>
     </header>
 
     <section class="filters" aria-label="Plugin filters">
-      <label class="search-field">${icon('search')}<span class="sr-only">Search plugins</span><input id="search" type="search" placeholder="Search name, maker or path…" autocomplete="off" spellcheck="false" /><kbd aria-hidden="true">⌘ F</kbd></label>
+      <label class="search-field">${icon('search')}<span class="sr-only">Search plugins</span><input id="search" type="search" placeholder="Search plugins…" autocomplete="off" spellcheck="false" /><kbd aria-hidden="true">⌘ F</kbd></label>
       <label class="scope-field"><span class="sr-only">Installation location</span><select id="scope-filter"><option value="all">All locations</option><option value="System">System</option><option value="User">User</option></select></label>
       <label class="date-filter-field"><span>Date added</span><select id="date-filter"><option value="all">Any date</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 365 days</option><option value="custom">Custom range…</option><option value="unknown">Not available</option></select></label>
       <div id="date-range" class="date-range" hidden><label>From <input id="added-from" type="date" /></label><label>To <input id="added-to" type="date" /></label></div>
@@ -110,12 +110,11 @@ document.querySelector<HTMLElement>('#app')!.innerHTML = `
 
     <div class="inventory-body">
       <section id="status" class="status-panel" aria-labelledby="status-title">
-        <div id="status-mark" class="status-mark">${icon('sliders')}</div>
-        <p id="status-eyebrow" class="eyebrow">Your local library</p>
-        <h2 id="status-title">Start with a scan.</h2>
-        <p id="status-description" class="status-description">Find the audio plugins installed on this Mac.<br />No plugins are loaded. No files are changed.</p>
-        <button id="status-action" class="primary-button" type="button">${icon('scan')}<span>Scan plugins</span></button>
-        <div id="scan-locations" class="scan-locations"><span class="section-label">Standard macOS folders</span><div>${icon('folder')}<span>Audio Units, VST2, VST3, AAX & CLAP</span></div><code>/Library/Audio/Plug-Ins</code><span class="location-caption">User Library and Avid plugin folders included.</span></div>
+        <div id="status-mark" class="status-mark">${icon('library')}</div>
+        <h2 id="status-title">Your plugins will appear here</h2>
+        <p id="status-description" class="status-description">Choose “Scan this Mac” to read the plugins in your audio folders. No plugins are loaded and no files are changed.</p>
+        <button id="status-action" class="secondary-button" type="button" hidden>${icon('scan')}<span>Scan again</span></button>
+        <div id="scan-locations" class="scan-locations"><div>${icon('folder')}<span>Standard plugin folders</span></div><code>/Library/Audio/Plug-Ins</code><span class="location-caption">Also checks your user Library and Avid folders.</span></div>
       </section>
 
       <section id="table-section" class="table-section" aria-label="Installed plugins" hidden>
@@ -127,7 +126,7 @@ document.querySelector<HTMLElement>('#app')!.innerHTML = `
         <div class="trash-toolbar"><div><h2>Removed bundles</h2><p id="trash-state" role="status">Reading internal Trash…</p></div><div class="trash-toolbar-actions"><button id="refresh-trash" class="secondary-button" type="button">Refresh</button><button id="empty-trash" class="danger-button file-action" type="button" disabled>Empty Trash…</button></div></div>
         <p class="trash-explanation">Bundles here are outside your plugin folders. Restore moves a bundle back to its exact original path without replacing an existing installation. Emptying is permanent — this is not the macOS Trash.</p>
         <p id="trash-warnings" class="notice error-notice" role="alert" hidden></p>
-        <div id="trash-list"></div><div id="trash-empty-state" class="trash-empty-state"><h2>Nothing in internal Trash.</h2><p>Open a plugin’s details in the library to move its bundle here.</p></div>
+        <div id="trash-list"></div><div id="trash-empty-state" class="trash-empty-state"><h2>No removed plugins</h2><p>Bundles you move from the library will appear here. They remain restorable until you empty internal Trash.</p></div>
       </section>
     </div>
 
@@ -331,9 +330,6 @@ function showStatus(
   statusPanel.hidden = false;
   element('#status-title').textContent = title;
   element('#status-description').textContent = description;
-  element('#status-eyebrow').textContent = busy
-    ? 'Scan in progress'
-    : 'Your local library';
   element('#status-mark').innerHTML = icon(busy ? 'scan' : 'library');
   element('#status-mark').classList.toggle('is-scanning', busy);
   statusAction.hidden = !action;
@@ -600,14 +596,13 @@ function setFormat(format: InventoryFilters['format']): void {
     formats.find(([value]) => value === format)?.[1] ??
     (format === 'all' ? 'All plugins' : format);
   element('#page-title').textContent = label;
-  element('#breadcrumb').textContent = format === 'all' ? 'All formats' : label;
   if (!inventory) {
     element('#inventory-summary').textContent =
-      'A local overview of your audio tools.';
+      'Audio Units, VST, AAX and CLAP on this Mac';
     showStatus(
-      'Start with a scan.',
-      'Find installed audio plugins. Scanning never changes your files.',
-      'scan',
+      'Your plugins will appear here',
+      'Choose “Scan this Mac” to read the plugins in your audio folders. No plugins are loaded and no files are changed.',
+      null,
     );
   }
   render();

@@ -79,7 +79,6 @@ export class TrashView {
     find('#trash-nav').classList.add('active');
     find('#trash-nav').setAttribute('aria-pressed', 'true');
     find('#page-title').textContent = 'Internal Trash';
-    find('#breadcrumb').textContent = 'Internal Trash';
     find('#status').hidden = true;
     find('#table-section').hidden = true;
     find('#plugin-details').hidden = true;

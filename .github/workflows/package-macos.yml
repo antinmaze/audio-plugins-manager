@@ -1,0 +1,42 @@
+name: Build macOS downloads
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: macOS ${{ matrix.arch }}
+    runs-on: macos-15
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Validate
+        run: npm test && npm run typecheck && npm run lint
+      - name: Build DMG and ZIP
+        run: npm run make -- --platform=darwin --arch=${{ matrix.arch }}
+      - name: Verify ad-hoc bundle signature and disk image
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          codesign --verify --deep --strict "out/AudioPlugins Manager-darwin-${{ matrix.arch }}/AudioPlugins Manager.app"
+          hdiutil verify "out/make/dmg/${{ matrix.arch }}/AudioPlugins Manager-$VERSION-${{ matrix.arch }}.dmg"
+      - name: Prepare downloads and checksums
+        run: npm run release:assets -- ${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AudioPlugins-Manager-macOS-${{ matrix.arch }}
+          path: out/release/*/*
+          if-no-files-found: error
+          retention-days: 14
