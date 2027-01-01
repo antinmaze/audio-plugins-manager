@@ -38,6 +38,7 @@ async function mutateTrash<T = TrashMutationResult>(
 }
 
 const api: PluginManagerAPI = {
+  loadInventorySession: () => ipcRenderer.invoke('inventory:load-session'),
   scanInventory: async (onProgress) => {
     const requestId = ++nextRequestId;
     const listener = (

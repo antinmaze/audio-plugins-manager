@@ -10,6 +10,10 @@ import type {
   TrashBatchResult,
 } from '../../shared/trash';
 import type { ScanRoot } from '../inventory/scanner';
+import type {
+  PrivilegedOperations,
+  PrivilegedOperationRequest,
+} from './privileged-operations';
 
 interface Identity {
   dev: number;
@@ -57,6 +61,11 @@ async function safeDirectory(directory: string): Promise<void> {
 
 function friendly(error: unknown): Error {
   const code = (error as NodeJS.ErrnoException).code;
+  if (
+    (error as { administratorAttempted?: boolean }).administratorAttempted &&
+    error instanceof Error
+  )
+    return error;
   if (code === 'EACCES' || code === 'EPERM')
     return new Error(
       'macOS denied access. No administrator escalation was attempted. Check folder permissions and try again.',
@@ -73,13 +82,182 @@ function friendly(error: unknown): Error {
 export class PluginTrash {
   private known = new Map<string, Candidate>();
   private busy = false;
+  private administratorUncertainUntil = 0;
+
+  private get authorizationLease(): string {
+    return path.join(
+      path.dirname(this.directory),
+      'administrator-operation.json',
+    );
+  }
+
+  private async checkAuthorizationLease(): Promise<void> {
+    await safeDirectory(path.dirname(this.directory));
+    const stat = await statOrNull(this.authorizationLease);
+    if (!stat) return;
+    if (
+      !stat.isFile() ||
+      stat.isSymbolicLink() ||
+      stat.size > 1024 ||
+      (stat.mode & 0o7777) !== 0o600 ||
+      (process.getuid && stat.uid !== process.getuid())
+    )
+      throw new Error(
+        'Unsafe administrator operation state. Filesystem operations are paused.',
+      );
+    const handle = await fs.open(
+      this.authorizationLease,
+      constants.O_RDONLY | constants.O_NOFOLLOW,
+    );
+    try {
+      if (!same(await handle.stat(), stat))
+        throw new Error('Administrator operation state changed.');
+      const state = JSON.parse(await handle.readFile('utf8'));
+      if (
+        state.version !== 1 ||
+        !Number.isSafeInteger(state.until) ||
+        state.until < 0
+      )
+        throw new Error('Invalid administrator operation state.');
+      if (Date.now() < state.until)
+        throw new Error(
+          'A previous administrator operation may still be executing. Filesystem operations are paused; keep the app open and retry after its 20-minute safety window.',
+        );
+    } finally {
+      await handle.close();
+    }
+  }
+
+  private async beginAuthorizationLease(): Promise<Identity> {
+    const previous = await statOrNull(this.authorizationLease);
+    if (previous) {
+      await this.checkAuthorizationLease();
+      if (!same(await fs.lstat(this.authorizationLease), previous))
+        throw new Error('Administrator operation state changed.');
+      await fs.unlink(this.authorizationLease);
+    }
+    const handle = await fs.open(this.authorizationLease, 'wx', 0o600);
+    try {
+      await handle.writeFile(
+        JSON.stringify({ version: 1, until: Date.now() + 1200000 }),
+      );
+      await handle.sync();
+      const stat = await handle.stat();
+      return { dev: stat.dev, ino: stat.ino };
+    } finally {
+      await handle.close();
+    }
+  }
+
+  private async endAuthorizationLease(identity: Identity): Promise<void> {
+    const stat = await statOrNull(this.authorizationLease);
+    if (stat && same(stat, identity)) await fs.unlink(this.authorizationLease);
+  }
+  private pendingAdministrative:
+    | { request: PrivilegedOperationRequest; record: RecordFile }[]
+    | null = null;
 
   constructor(
     private readonly directory: string,
     private readonly roots: readonly ScanRoot[],
+    private readonly privileged?: PrivilegedOperations,
   ) {}
 
+  private mayAuthorize(error: unknown): boolean {
+    return Boolean(
+      this.privileged &&
+      ['EACCES', 'EPERM'].includes((error as NodeJS.ErrnoException).code ?? ''),
+    );
+  }
+
+  private async authorizeFilesystem(
+    action: PrivilegedOperationRequest['action'],
+    record: RecordFile,
+    onProgress: Progress,
+  ): Promise<void> {
+    if (!this.privileged)
+      throw new Error('Administrator operation support is unavailable.');
+    this.validatePlugin(record.plugin);
+    const root = path.dirname(record.plugin.path);
+    const entry = this.entryDirectory(record.id);
+    await safeDirectory(root);
+    await safeDirectory(entry);
+    const [rootStat, entryStat] = await Promise.all([
+      fs.lstat(root),
+      fs.lstat(entry),
+    ]);
+    const request: PrivilegedOperationRequest = {
+      version: 1,
+      action,
+      uid: process.getuid?.() ?? 0,
+      format: record.plugin.format,
+      scope: record.plugin.scope,
+      bundleName: path.basename(record.plugin.path),
+      entryId: record.id,
+      identity: record.identity,
+      rootIdentity: { dev: rootStat.dev, ino: rootStat.ino },
+      entryIdentity: { dev: entryStat.dev, ino: entryStat.ino },
+    };
+    if (this.pendingAdministrative && this.privileged.performBatch) {
+      this.pendingAdministrative.push({ request, record });
+      throw Object.assign(
+        new Error('Protected operation queued for batch authorization.'),
+        { code: 'ADMIN_DEFERRED' },
+      );
+    }
+    onProgress({
+      phase: 'authorizing',
+      completed: 0,
+      total: 1,
+      currentName: record.plugin.name,
+    });
+    const lease = await this.beginAuthorizationLease();
+    let uncertain = false;
+    try {
+      await this.privileged.perform(request);
+    } catch (error) {
+      uncertain =
+        typeof (error as { administratorUncertainUntil?: number })
+          .administratorUncertainUntil === 'number';
+      // The rename/delete may have completed before a transport or sync failure.
+      // Reconcile verified filesystem identities, NEVER repeat the privileged
+      // request automatically or infer success from the subprocess exit alone.
+      try {
+        await safeDirectory(entry);
+        if (!same(await fs.lstat(entry), request.entryIdentity)) throw error;
+        const payload = await statOrNull(path.join(entry, 'payload'));
+        if (
+          action === 'move' &&
+          payload?.isDirectory() &&
+          !payload.isSymbolicLink() &&
+          same(payload, record.identity)
+        )
+          return;
+        if (action === 'delete' && !payload) return;
+        if (action === 'restore' && !payload) {
+          const restored = await statOrNull(record.plugin.path);
+          if (
+            restored?.isDirectory() &&
+            !restored.isSymbolicLink() &&
+            same(restored, record.identity)
+          )
+            return;
+        }
+      } catch {
+        /* Preserve original authorization/transport failure. */
+      }
+      throw error;
+    } finally {
+      if (!uncertain) await this.endAuthorizationLease(lease);
+    }
+  }
+
   private async exclusive<T>(action: () => Promise<T>): Promise<T> {
+    await this.checkAuthorizationLease();
+    if (Date.now() < this.administratorUncertainUntil)
+      throw new Error(
+        'The last administrator batch lost its connection before termination could be confirmed. Further filesystem operations are paused for up to 10 minutes; keep the app open and check internal Trash before retrying.',
+      );
     if (this.busy) throw new Error('Another Trash operation is still running.');
     this.busy = true;
     try {
@@ -87,7 +265,93 @@ export class PluginTrash {
     } catch (error) {
       throw friendly(error);
     } finally {
+      this.pendingAdministrative = null;
       this.busy = false;
+    }
+  }
+
+  private async finishAdministrativeBatch(
+    onProgress: Progress,
+    total: number,
+    completed: number,
+    succeeded: (record: RecordFile) => Promise<void>,
+    failed: (record: RecordFile, error: Error) => void,
+  ): Promise<void> {
+    const queued = this.pendingAdministrative ?? [];
+    // The vault can contain more than one move batch. Keep authorization bounded
+    // without abandoning the entire cleanup or issuing additional prompts.
+    const pending = queued.slice(0, 1000);
+    this.pendingAdministrative = null;
+    for (const { record } of queued.slice(1000))
+      failed(
+        record,
+        new Error(
+          'Not attempted: one administrator batch is limited to 1,000 protected items. Confirm Empty Trash again for remaining items.',
+        ),
+      );
+    if (!pending.length) return;
+    onProgress({
+      phase: 'authorizing',
+      completed,
+      total,
+      currentName: `${pending.length} protected installation${pending.length === 1 ? '' : 's'}`,
+    });
+    let outcomes;
+    const lease = await this.beginAuthorizationLease();
+    let uncertain = false;
+    try {
+      outcomes = await this.privileged!.performBatch!(
+        pending.map((item) => item.request),
+      );
+    } catch (error) {
+      const uncertainUntil = (error as { administratorUncertainUntil?: number })
+        .administratorUncertainUntil;
+      if (typeof uncertainUntil === 'number' && Number.isFinite(uncertainUntil))
+        uncertain = true;
+      if (typeof uncertainUntil === 'number' && Number.isFinite(uncertainUntil))
+        this.administratorUncertainUntil = Math.max(
+          this.administratorUncertainUntil,
+          uncertainUntil,
+        );
+      outcomes = pending.map(({ request }) => ({
+        entryId: request.entryId,
+        action: request.action,
+        ok: false,
+        code: (error as NodeJS.ErrnoException).code ?? 'AUTH_FAILED',
+        message: friendly(error).message,
+      }));
+    } finally {
+      if (!uncertain) await this.endAuthorizationLease(lease);
+    }
+    for (const [index, { record, request }] of pending.entries()) {
+      const outcome = outcomes[index];
+      try {
+        await safeDirectory(this.entryDirectory(record.id));
+        if (
+          !same(
+            await fs.lstat(this.entryDirectory(record.id)),
+            request.entryIdentity,
+          )
+        )
+          throw new Error('The stored entry changed. Operation refused.');
+        const payload = await this.payload(record);
+        const committed =
+          request.action === 'move' ? Boolean(payload) : !payload;
+        if (!committed)
+          throw Object.assign(
+            new Error(
+              outcome?.message ??
+                'Administrator batch outcome unavailable. Check internal Trash.',
+            ),
+            {
+              code: outcome?.code ?? 'AUTH_FAILED',
+              administratorAttempted: true,
+            },
+          );
+        await succeeded(record);
+      } catch (error) {
+        failed(record, friendly(error));
+      }
     }
   }
 
@@ -347,7 +611,12 @@ export class PluginTrash {
       total: 1,
       currentName: plugin.name,
     });
-    await fs.rename(plugin.path, path.join(directory, 'payload'));
+    try {
+      await fs.rename(plugin.path, path.join(directory, 'payload'));
+    } catch (error) {
+      if (!this.mayAuthorize(error)) throw error;
+      await this.authorizeFilesystem('move', record, onProgress);
+    }
     this.known.delete(id);
     record.state = 'stored';
     try {
@@ -392,7 +661,10 @@ export class PluginTrash {
       const failures: TrashBatchResult['failures'] = [];
       // Establish vault access before starting the first individual mutation.
       await this.init();
+      if (this.privileged?.performBatch) this.pendingAdministrative = [];
+      let attempted = 0;
       for (const [index, id] of uniqueIds.entries()) {
+        attempted = index + 1;
         const name = this.known.get(id)?.plugin.name ?? id;
         try {
           const plugin = await this.moveOne(id, (update) =>
@@ -404,7 +676,30 @@ export class PluginTrash {
           );
           moved.push(plugin);
         } catch (error) {
+          if ((error as NodeJS.ErrnoException).code === 'ADMIN_DEFERRED') {
+            onProgress({
+              phase: 'moving',
+              completed: index + 1,
+              total: uniqueIds.length,
+              currentName: name,
+            });
+            continue;
+          }
           failures.push({ id, name, error: friendly(error).message });
+          if (
+            ['AUTH_CANCELLED', 'AUTH_TIMEOUT', 'AUTH_FAILED'].includes(
+              (error as NodeJS.ErrnoException).code ?? '',
+            )
+          ) {
+            for (const remaining of uniqueIds.slice(index + 1))
+              failures.push({
+                id: remaining,
+                name: this.known.get(remaining)?.plugin.name ?? remaining,
+                error:
+                  'Not attempted because administrator authorization was cancelled or unavailable. No additional authorization request was made.',
+              });
+            break;
+          }
         }
         // Count actual attempts, not successes; the returned result distinguishes both.
         onProgress({
@@ -414,6 +709,27 @@ export class PluginTrash {
           currentName: name,
         });
       }
+      await this.finishAdministrativeBatch(
+        onProgress,
+        uniqueIds.length,
+        attempted,
+        async (record) => {
+          this.known.delete(record.plugin.id);
+          record.state = 'stored';
+          await this.write(record).catch(() => undefined);
+          moved.push(structuredClone(record.plugin));
+        },
+        (record, error) =>
+          failures.push({
+            id: record.plugin.id,
+            name: record.plugin.name,
+            error: error.message,
+          }),
+      );
+      moved.sort((a, b) => uniqueIds.indexOf(a.id) - uniqueIds.indexOf(b.id));
+      failures.sort(
+        (a, b) => uniqueIds.indexOf(a.id) - uniqueIds.indexOf(b.id),
+      );
       let summary: TrashSummary | null = null;
       let refreshError: string | null = null;
       try {
@@ -423,7 +739,7 @@ export class PluginTrash {
       }
       onProgress({
         phase: 'complete',
-        completed: uniqueIds.length,
+        completed: attempted,
         total: uniqueIds.length,
         currentName: null,
       });
@@ -455,6 +771,7 @@ export class PluginTrash {
         currentName: record.plugin.name,
       });
       let reservation = await statOrNull(destination);
+      let privilegedRestore = false;
       if (reservation) {
         if (
           !record.reservation ||
@@ -469,34 +786,69 @@ export class PluginTrash {
       } else {
         // Atomic mkdir reserves the exact destination. Never rename over a
         // pre-existing file/bundle, including an empty directory or symlink.
-        await fs.mkdir(destination, { mode: 0o700 });
-        reservation = await fs.lstat(destination);
+        try {
+          await fs.mkdir(destination, { mode: 0o700 });
+          reservation = await fs.lstat(destination);
+        } catch (error) {
+          if (!this.mayAuthorize(error)) throw error;
+          privilegedRestore = true;
+        }
       }
       record.state = 'restoring';
-      record.reservation = { dev: reservation.dev, ino: reservation.ino };
+      if (reservation)
+        record.reservation = { dev: reservation.dev, ino: reservation.ino };
+      else delete record.reservation;
       try {
         await this.write(record);
-        const current = await fs.lstat(destination);
-        if (
-          !same(current, record.reservation) ||
-          (await fs.readdir(destination)).length
-        )
-          throw new Error(
-            'The restore destination changed. Operation refused.',
-          );
-        onProgress({
-          phase: 'restoring',
-          completed: 0,
-          total: 1,
-          currentName: record.plugin.name,
-        });
-        await fs.rename(
-          path.join(this.entryDirectory(id), 'payload'),
-          destination,
-        );
+        if (privilegedRestore) {
+          await this.authorizeFilesystem('restore', record, onProgress);
+        } else {
+          const current = await fs.lstat(destination);
+          if (
+            !record.reservation ||
+            !same(current, record.reservation) ||
+            (await fs.readdir(destination)).length
+          )
+            throw new Error(
+              'The restore destination changed. Operation refused.',
+            );
+          onProgress({
+            phase: 'restoring',
+            completed: 0,
+            total: 1,
+            currentName: record.plugin.name,
+          });
+          try {
+            await fs.rename(
+              path.join(this.entryDirectory(id), 'payload'),
+              destination,
+            );
+          } catch (error) {
+            if (!this.mayAuthorize(error)) throw error;
+            // Remove only our verified empty reservation before the exclusive
+            // native rename, which never replaces an existing destination.
+            const current = await fs.lstat(destination);
+            if (
+              !record.reservation ||
+              !same(current, record.reservation) ||
+              (await fs.readdir(destination)).length
+            )
+              throw new Error(
+                'The restore destination changed. Operation refused.',
+              );
+            await fs.rmdir(destination);
+            delete record.reservation;
+            await this.write(record);
+            await this.authorizeFilesystem('restore', record, onProgress);
+          }
+        }
       } catch (error) {
         const current = await statOrNull(destination);
-        if (current && same(current, record.reservation)) {
+        if (
+          current &&
+          record.reservation &&
+          same(current, record.reservation)
+        ) {
           try {
             await fs.rmdir(destination);
           } catch {
@@ -533,7 +885,10 @@ export class PluginTrash {
       await this.init();
       const warnings: string[] = [];
       const uniqueIds = [...new Set(ids)];
+      if (this.privileged?.performBatch) this.pendingAdministrative = [];
+      let attempted = 0;
       for (const [index, id] of uniqueIds.entries()) {
+        attempted = index + 1;
         try {
           const record = await this.read(id);
           const payload = await this.payload(record);
@@ -547,13 +902,38 @@ export class PluginTrash {
           });
           record.state = 'deleting';
           await this.write(record);
-          if (payload)
-            await fs.rm(path.join(this.entryDirectory(id), 'payload'), {
-              recursive: true,
-            });
+          if (payload) {
+            try {
+              await fs.rm(path.join(this.entryDirectory(id), 'payload'), {
+                recursive: true,
+              });
+            } catch (error) {
+              if (!this.mayAuthorize(error)) throw error;
+              await this.authorizeFilesystem('delete', record, onProgress);
+            }
+          }
           await this.removeJournal(record);
         } catch (error) {
+          if ((error as NodeJS.ErrnoException).code === 'ADMIN_DEFERRED') {
+            onProgress({
+              phase: 'deleting',
+              completed: index + 1,
+              total: uniqueIds.length,
+              currentName: null,
+            });
+            continue;
+          }
           warnings.push(`Item ${id}: ${friendly(error).message}`);
+          if (
+            ['AUTH_CANCELLED', 'AUTH_TIMEOUT', 'AUTH_FAILED'].includes(
+              (error as NodeJS.ErrnoException).code ?? '',
+            )
+          ) {
+            warnings.push(
+              'Cleanup stopped. Remaining items were not attempted; no additional authorization request was made.',
+            );
+            break;
+          }
         }
         onProgress({
           phase: 'deleting',
@@ -562,11 +942,18 @@ export class PluginTrash {
           currentName: null,
         });
       }
+      await this.finishAdministrativeBatch(
+        onProgress,
+        uniqueIds.length,
+        attempted,
+        (record) => this.removeJournal(record),
+        (record, error) => warnings.push(`Item ${record.id}: ${error.message}`),
+      );
       const summary = await this.snapshot();
       summary.warnings.push(...warnings);
       onProgress({
         phase: 'complete',
-        completed: uniqueIds.length,
+        completed: attempted,
         total: uniqueIds.length,
         currentName: null,
       });

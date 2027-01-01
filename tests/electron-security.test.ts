@@ -89,6 +89,26 @@ describe('OWASP A02: Electron window security controls', () => {
     );
   });
 
+  it.runIf(process.platform === 'darwin')(
+    'wires administrator fallback only from the build-time embedded worker',
+    async () => {
+      mocks.PluginTrash.mockClear();
+      mocks.BrowserWindow.mockClear();
+      vi.stubGlobal(
+        'AUDIOPLUGINS_PRIVILEGED_HELPER_BASE64',
+        Buffer.from('inert test worker bytes').toString('base64'),
+      );
+      vi.resetModules();
+      await import('../src/main');
+      await vi.waitFor(() =>
+        expect(mocks.PluginTrash).toHaveBeenCalledTimes(1),
+      );
+      expect(mocks.PluginTrash.mock.calls[0][2]).toEqual(
+        expect.objectContaining({ perform: expect.any(Function) }),
+      );
+    },
+  );
+
   it('registers a standard secure protocol without CSP bypass or service workers', () => {
     expect(
       mocks.protocol.registerSchemesAsPrivileged,

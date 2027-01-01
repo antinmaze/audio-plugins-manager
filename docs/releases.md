@@ -1,8 +1,8 @@
 # Downloads and release builds
 
-Download packages from the [GitHub Releases page](https://github.com/antinmaze/audio-plugins-manager/releases). The repository is private: downloading requires GitHub access to this repository.
+Download packages from the public [GitHub Releases page](https://github.com/antinmaze/audio-plugins-manager/releases). GitHub repository access is not required to download published assets.
 
-Version **0.1.2** includes the [security remediations](security-remediation.md). Choose its assets when available in the release list rather than the older 0.1.1 preview. Optional Developer ID/Keychain-profile signing is supported, but these preview artifacts remain ad-hoc because no valid identity is installed on the build workstation.
+Version **0.1.3** adds saved inventory, automatic background refresh and [macOS administrator authorization](administrator-operations.md) for confirmed protected operations, with one authorization invocation per protected batch. It retains the [0.1.2 security remediations](security-remediation.md). Optional Developer ID/Keychain-profile signing is supported, but these preview artifacts remain ad-hoc because no valid identity is installed on the build workstation.
 
 ## Supported platforms
 
@@ -24,7 +24,7 @@ The legacy `Audio Plugin Manager` user-data directory remains unchanged. Install
 
 ## Build locally
 
-On macOS with Node.js 22.13 or later:
+On macOS with Node.js 22.13 or later and Xcode Command Line Tools (for the native worker):
 
 1. `npm ci`
 2. `npm test`, `npm run typecheck` and `npm run lint`
@@ -37,7 +37,16 @@ Signing errors fail packaging rather than silently publishing an invalid bundle.
 
 The **Build macOS downloads** GitHub Actions workflow can be started manually to build both architectures with a clean locked dependency installation. It uploads workflow artifacts; it does not automatically publish a release or claim that an Intel build was runtime-tested on native Intel hardware. To publish, create a release for a verified merged commit and attach the staged files, checksums and truthful platform/signing notes. Keep a draft until all expected assets have uploaded.
 
-## Version 0.1.2 verification
+## Version 0.1.3 verification
+
+- Saved inventory and view preferences are restored immediately; one read-only background scan refreshes the cache. Selection remains usable during the refresh, while filesystem operations require a successful current scan.
+- Protected moves, restorations and cleanup can request macOS administrator authorization. Batch moves and Empty Trash use one invocation for the protected items, retain per-item results and never automatically retry authorization after cancellation. Electron remains unprivileged; credentials belong only in the macOS dialog.
+- Native workers validate fixed roots, filesystem identities and bounded digest-bound manifests. Private operation leases persist across restart when termination is uncertain. Deletion is irreversible; the native confirmation is still required.
+- **3,974 tests pass / one skipped**, including **1,177 selected security tests / one skipped**, with TypeScript and lint passing. First-launch profile creation and migration of an existing user-owned profile preserve the vault and enforce private permissions. The foreign-owner native fixture cannot be created without elevation and is skipped rather than requesting privileges. Actual interactive administrator approval and root-owned installed-plugin operations are not claimed as tested.
+- Two packaged Apple Silicon launches verified cached selection and automatic read-only scans of 834 installations. This is a local library observation, not a promised count or scan time.
+- This remains a non-notarized macOS 13+ preview. Intel is cross-built, not runtime-tested on native Intel hardware. The prior development-tooling `tar` advisory remains a separate known limitation.
+
+## Version 0.1.2 verification (historical)
 
 - Clean locked installation, **3,399 tests** (including **594 selected security tests**), TypeScript and lint passed.
 - Both Mac architectures build as DMG and ZIP. Native security checks on Apple Silicon pass all seven selected observations; the previous three runtime findings are not reproduced. These checks are not an OWASP certification.

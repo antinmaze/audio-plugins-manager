@@ -161,7 +161,16 @@ describe('inventory progress bridge', () => {
     expect(ipcRenderer.on).not.toHaveBeenCalled();
   });
 
-  it('exposes only the six named application capabilities, never raw IPC', () => {
+  it('loads the saved session over a fixed read-only channel without paths or subscriptions', async () => {
+    ipcRenderer.invoke.mockResolvedValueOnce(null);
+    expect(await api.loadInventorySession()).toBeNull();
+    expect(ipcRenderer.invoke).toHaveBeenCalledExactlyOnceWith(
+      'inventory:load-session',
+    );
+    expect(ipcRenderer.on).not.toHaveBeenCalled();
+  });
+
+  it('exposes only the named application capabilities, never raw IPC', () => {
     expect(contextBridge.exposeInMainWorld).toHaveBeenCalledTimes(1);
     expect(contextBridge.exposeInMainWorld.mock.calls[0][0]).toBe(
       'pluginManager',
@@ -169,6 +178,7 @@ describe('inventory progress bridge', () => {
     expect(Object.keys(api).sort()).toEqual([
       'emptyTrash',
       'listTrash',
+      'loadInventorySession',
       'moveManyToTrash',
       'moveToTrash',
       'restoreFromTrash',

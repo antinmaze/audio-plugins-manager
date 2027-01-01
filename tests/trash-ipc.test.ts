@@ -26,6 +26,7 @@ const {
   scanInstalledPlugins,
   scanRoots,
   readBundleIcon,
+  session,
 } = vi.hoisted(() => {
   const handlers = new Map<string, Handler>();
   const trash = {
@@ -73,6 +74,13 @@ const {
       vi.fn<
         typeof import('../src/main/inventory/bundle-icon').readBundleIcon
       >(),
+    session: {
+      load: vi.fn(),
+      recordScan: vi.fn(),
+      remove: vi.fn(),
+      restore: vi.fn(),
+      invalidate: vi.fn(),
+    },
   };
 });
 
@@ -100,9 +108,15 @@ vi.mock('../src/main/inventory/scanner', () => ({
   scanRoots,
 }));
 vi.mock('../src/main/inventory/bundle-icon', () => ({ readBundleIcon }));
+vi.mock('../src/main/inventory/inventory-session', () => ({
+  InventorySession: vi.fn(function () {
+    return session;
+  }),
+}));
 
 const channels = [
   'inventory:scan',
+  'inventory:load-session',
   'trash:list',
   'trash:move',
   'trash:restore',
@@ -275,6 +289,11 @@ describe('registered main-process Trash IPC handlers', () => {
     trash.restore.mockResolvedValue({ summary: emptySummary, plugin });
     trash.empty.mockResolvedValue(emptySummary);
     scanInstalledPlugins.mockResolvedValue(inventory);
+    session.load.mockResolvedValue(null);
+    session.recordScan.mockImplementation(async (value) => value);
+    session.remove.mockResolvedValue(undefined);
+    session.restore.mockResolvedValue(undefined);
+    session.invalidate.mockResolvedValue(undefined);
     mkdir.mockRejectedValue(new Error('Filesystem setup must not run'));
 
     await import('../src/main');
@@ -302,6 +321,82 @@ describe('registered main-process Trash IPC handlers', () => {
       scanRoots,
     );
     expectNoServiceCalls();
+  });
+
+  it('restores display-only inventory without rescanning or authorizing stale files', async () => {
+    const saved = {
+      ...inventory,
+      fromCache: true,
+      scannedAt: '2026-12-31T12:00:00.000Z',
+    };
+    session.load.mockResolvedValueOnce(saved);
+    expect(await invoke('inventory:load-session', makeEvent())).toEqual(saved);
+    expect(session.load).toHaveBeenCalledExactlyOnceWith();
+    expect(scanInstalledPlugins).not.toHaveBeenCalled();
+    expect(trash.registerInventory).not.toHaveBeenCalled();
+    expect(trash.getCandidate).not.toHaveBeenCalled();
+  });
+
+  it('does not read the inventory cache for an unauthorized frame', async () => {
+    await expect(
+      invoke('inventory:load-session', makeEvent('https://outside.invalid')),
+    ).rejects.toThrow('Unauthorized IPC sender');
+    expect(session.load).not.toHaveBeenCalled();
+  });
+
+  it('records only a successful scan and preserves the previous cache on scanner failure', async () => {
+    await invoke('inventory:scan', makeEvent(), 1);
+    expect(session.recordScan).toHaveBeenCalledExactlyOnceWith(inventory);
+    session.recordScan.mockClear();
+    scanInstalledPlugins.mockRejectedValueOnce(new Error('Scan unavailable'));
+    await expect(invoke('inventory:scan', makeEvent(), 2)).rejects.toThrow(
+      'Scan unavailable',
+    );
+    expect(session.recordScan).not.toHaveBeenCalled();
+    expect(session.invalidate).not.toHaveBeenCalled();
+  });
+
+  it('updates the cache only after a successful move or restore, never on cancellation', async () => {
+    dialog.showMessageBox.mockResolvedValueOnce({ response: 0 });
+    expect(await invoke('trash:move', makeEvent(), 1, plugin.id)).toBeNull();
+    expect(session.remove).not.toHaveBeenCalled();
+    await invoke('trash:move', makeEvent(), 2, plugin.id);
+    expect(session.remove).toHaveBeenCalledExactlyOnceWith([plugin.id]);
+    await invoke('trash:restore', makeEvent(), 3, entryId);
+    expect(session.restore).toHaveBeenCalledExactlyOnceWith(plugin);
+  });
+
+  it('never obtains move authorization from the saved inventory after reopening', async () => {
+    session.load.mockResolvedValueOnce({ ...inventory, fromCache: true });
+    await invoke('inventory:load-session', makeEvent());
+    trash.getCandidate.mockImplementationOnce(() => {
+      throw new Error('Scan this plugin again before moving it.');
+    });
+    await expect(
+      invoke('trash:move', makeEvent(), 1, plugin.id),
+    ).rejects.toThrow('Scan this plugin again');
+    expect(trash.registerInventory).not.toHaveBeenCalled();
+    expect(trash.move).not.toHaveBeenCalled();
+    expect(dialog.showMessageBox).not.toHaveBeenCalled();
+  });
+
+  it('does not report a completed move as failed when optional cache updating rejects', async () => {
+    session.remove.mockRejectedValueOnce(new Error('Cache unavailable'));
+    expect(await invoke('trash:move', makeEvent(), 1, plugin.id)).toEqual({
+      summary: emptySummary,
+      plugin,
+    });
+    expect(session.invalidate).toHaveBeenCalledExactlyOnceWith();
+  });
+
+  it('does not replace a successful scan with an error when persistence warns', async () => {
+    const result = {
+      ...inventory,
+      fromCache: false,
+      cacheWarning: 'Could not save inventory cache',
+    };
+    session.recordScan.mockResolvedValueOnce(result);
+    expect(await invoke('inventory:scan', makeEvent(), 1)).toEqual(result);
   });
 
   describe.each(channels)('%s sender authorization', (channel) => {

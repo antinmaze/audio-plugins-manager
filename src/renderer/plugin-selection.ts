@@ -1,3 +1,23 @@
+// Checking a row is local UI state, not permission to mutate a cached path.
+export function inventoryInteractionState(state: {
+  hasInventory: boolean;
+  fromCache: boolean;
+  loadingSession: boolean;
+  scanning: boolean;
+  backgroundScan?: boolean;
+  busy: boolean;
+}): { canSelect: boolean; canMove: boolean } {
+  const canSelect =
+    state.hasInventory &&
+    !state.loadingSession &&
+    (!state.scanning || state.backgroundScan === true) &&
+    !state.busy;
+  return {
+    canSelect,
+    canMove: canSelect && !state.fromCache && !state.scanning,
+  };
+}
+
 export class PluginSelection {
   private ids = new Set<string>();
 

@@ -25,6 +25,7 @@ const {
   scanInstalledPlugins,
   scanRoots,
   readBundleIcon,
+  inventorySession,
 } = vi.hoisted(() => ({
   handlers: new Map<string, Handler>(),
   app: {
@@ -68,6 +69,13 @@ const {
   ],
   readBundleIcon:
     vi.fn<typeof import('../src/main/inventory/bundle-icon').readBundleIcon>(),
+  inventorySession: {
+    load: vi.fn(),
+    recordScan: vi.fn(),
+    remove: vi.fn(),
+    restore: vi.fn(),
+    invalidate: vi.fn(),
+  },
 }));
 
 vi.mock('electron', () => ({
@@ -93,6 +101,11 @@ vi.mock('../src/main/inventory/scanner', () => ({
   scanRoots,
 }));
 vi.mock('../src/main/inventory/bundle-icon', () => ({ readBundleIcon }));
+vi.mock('../src/main/inventory/inventory-session', () => ({
+  InventorySession: vi.fn(function () {
+    return inventorySession;
+  }),
+}));
 
 const operationChannels = [
   'inventory:scan',
@@ -310,6 +323,11 @@ describe('registered trash:move-many main-process IPC handler', () => {
     });
     trash.empty.mockResolvedValue(emptySummary);
     scanInstalledPlugins.mockResolvedValue(inventory);
+    inventorySession.load.mockResolvedValue(null);
+    inventorySession.recordScan.mockImplementation(async (value) => value);
+    inventorySession.remove.mockResolvedValue(undefined);
+    inventorySession.restore.mockResolvedValue(undefined);
+    inventorySession.invalidate.mockResolvedValue(undefined);
     mkdir.mockRejectedValue(new Error('Filesystem setup must not run'));
 
     await import('../src/main');
@@ -327,13 +345,14 @@ describe('registered trash:move-many main-process IPC handler', () => {
   it('registers the batch handler without resolving readiness or touching plugins', () => {
     expect([...handlers.keys()]).toEqual([
       'inventory:scan',
+      'inventory:load-session',
       'trash:list',
       'trash:move-many',
       'trash:move',
       'trash:restore',
       'trash:empty',
     ]);
-    expect(ipcMain.handle).toHaveBeenCalledTimes(6);
+    expect(ipcMain.handle).toHaveBeenCalledTimes(7);
     expect(app.whenReady).toHaveBeenCalledExactlyOnceWith();
     expect(app.requestSingleInstanceLock).toHaveBeenCalledExactlyOnceWith();
     expect(app.quit).not.toHaveBeenCalled();
@@ -342,6 +361,43 @@ describe('registered trash:move-many main-process IPC handler', () => {
       scanRoots,
     );
     expectNoServiceCalls();
+  });
+
+  it('removes only successful installations from the persisted inventory', async () => {
+    trash.moveMany.mockResolvedValueOnce({
+      ...batchResult,
+      moved: [plugins[0]],
+      failures: [{ id: plugins[1].id, name: plugins[1].name, error: 'Denied' }],
+    });
+    await invokeBatch();
+    expect(inventorySession.remove).toHaveBeenCalledExactlyOnceWith([
+      plugins[0].id,
+    ]);
+    expect(inventorySession.restore).not.toHaveBeenCalled();
+  });
+
+  it('does not update the persisted inventory after a cancelled batch', async () => {
+    dialog.showMessageBox.mockResolvedValueOnce({ response: 0 });
+    expect(await invokeBatch()).toBeNull();
+    expect(inventorySession.remove).not.toHaveBeenCalled();
+    expect(inventorySession.invalidate).not.toHaveBeenCalled();
+  });
+
+  it('retains the successful batch outcome even if cache updating fails', async () => {
+    inventorySession.remove.mockRejectedValueOnce(
+      new Error('Cache unavailable'),
+    );
+    expect(await invokeBatch()).toEqual(batchResult);
+    expect(inventorySession.invalidate).toHaveBeenCalledExactlyOnceWith();
+  });
+
+  it('invalidates persisted history if the batch outcome is uncertain', async () => {
+    trash.moveMany.mockRejectedValueOnce(
+      new Error('Unexpected refresh failure'),
+    );
+    await expect(invokeBatch()).rejects.toThrow('Unexpected refresh failure');
+    expect(inventorySession.invalidate).toHaveBeenCalledExactlyOnceWith();
+    expect(inventorySession.remove).not.toHaveBeenCalled();
   });
 
   describe('authorization and request identifiers', () => {

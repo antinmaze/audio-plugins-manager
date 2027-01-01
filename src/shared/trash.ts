@@ -15,7 +15,13 @@ export interface TrashSummary {
 }
 
 export interface TrashProgress {
-  phase: 'preparing' | 'moving' | 'restoring' | 'deleting' | 'complete';
+  phase:
+    | 'preparing'
+    | 'authorizing'
+    | 'moving'
+    | 'restoring'
+    | 'deleting'
+    | 'complete';
   completed: number;
   total: number;
   currentName: string | null;
