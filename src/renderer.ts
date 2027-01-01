@@ -1,5 +1,6 @@
 import './index.css';
 import { APPLICATION_NAME } from './shared/application-name';
+import { restoreThenRefreshInventory } from './renderer/inventory-startup';
 import type {
   InventoryScanProgress,
   InventorySummary,
@@ -19,7 +20,14 @@ import {
   rejectPluginArtwork,
 } from './renderer/plugin-icons';
 import { TrashView } from './renderer/trash-view';
-import { PluginSelection } from './renderer/plugin-selection';
+import {
+  inventoryInteractionState,
+  PluginSelection,
+} from './renderer/plugin-selection';
+import {
+  loadInventoryPreferences,
+  saveInventoryPreferences,
+} from './renderer/inventory-preferences';
 
 const paths = {
   library:
@@ -164,6 +172,11 @@ const selection = new PluginSelection();
 
 let inventory: InventorySummary | null = null;
 let scanning = false;
+let backgroundScan = false;
+let startupRefreshPending = false;
+let scanHasStarted = false;
+let disposed = false;
+let loadingSession = true;
 let selectedId: string | null = null;
 let lastScan: Date | null = null;
 let lastScanDuration = '';
@@ -180,11 +193,49 @@ const filters: InventoryFilters = {
   addedFrom: '',
   addedTo: '',
 };
+try {
+  Object.assign(filters, loadInventoryPreferences(window.localStorage) ?? {});
+} catch {
+  // Storage may be unavailable; an empty session still works normally.
+}
+searchInput.value = filters.search;
+searchInput.maxLength = 512;
+scopeFilter.value = filters.scope;
+dateFilter.value = filters.dateAdded ?? 'all';
+addedFrom.value = filters.addedFrom ?? '';
+addedTo.value = filters.addedTo ?? '';
+element('#date-range').hidden = filters.dateAdded !== 'custom';
+
+function saveViewPreferences(): void {
+  try {
+    saveInventoryPreferences(window.localStorage, filters);
+  } catch {
+    /* Optional storage. */
+  }
+}
+
+function inventoryAccess(): { canSelect: boolean; canMove: boolean } {
+  return inventoryInteractionState({
+    hasInventory: inventory !== null,
+    fromCache: inventory?.fromCache === true,
+    loadingSession,
+    scanning,
+    backgroundScan,
+    busy: trashView.busy,
+  });
+}
+
+function canMoveInventory(): boolean {
+  return inventoryAccess().canMove;
+}
+function canSelectInventory(): boolean {
+  return inventoryAccess().canSelect;
+}
 
 const trashView = new TrashView({
   isScanning: () => scanning,
   setBusy: (busy) => {
-    scanButton.disabled = busy || scanning;
+    scanButton.disabled = busy || scanning || loadingSession;
     for (const button of document.querySelectorAll<HTMLButtonElement>(
       '.nav-item, .file-action',
     ))
@@ -194,7 +245,9 @@ const trashView = new TrashView({
     >('.filters input, .filters select, .plugin-select, #select-all-plugins'))
       control.disabled = busy || scanning;
     clearSelection.disabled = busy || scanning;
-    updateSelectionControls(busy || scanning);
+    updateSelectionControls(busy || (scanning && !backgroundScan));
+    if (!busy && startupRefreshPending)
+      queueMicrotask(() => void startStartupRefresh());
   },
   inventoryChanged: (plugin, action) => {
     if (!inventory) return;
@@ -225,17 +278,26 @@ function visiblePlugins(): PluginInstallation[] {
   return inventory ? filterInstallations(inventory.installations, filters) : [];
 }
 
-function updateSelectionControls(busy = scanning || trashView.busy): void {
+function updateSelectionControls(
+  busy = (scanning && !backgroundScan) || trashView.busy,
+): void {
+  const moveDisabled = busy || !canMoveInventory();
+  const selectionDisabled = busy || !canSelectInventory();
   const visible = visiblePlugins();
   const state = selection.state(visible.map((plugin) => plugin.id));
   selectAll.checked = state.checked;
   selectAll.indeterminate = state.indeterminate;
-  selectAll.disabled = busy || visible.length === 0;
+  selectAll.disabled = selectionDisabled || visible.length === 0;
   element('#selection-toolbar').hidden =
     selection.size === 0 || trashView.active;
   element('#selection-count').textContent = `${selection.size} selected`;
   trashSelected.disabled =
-    busy || selection.size === 0 || selection.size > 1000;
+    moveDisabled || selection.size === 0 || selection.size > 1000;
+  element('.selection-help').textContent = backgroundScan
+    ? 'Updating inventory. Moving is available after validation finishes.'
+    : inventory?.fromCache
+      ? 'Rescan to validate files before moving the selection.'
+      : 'Only selected installations are moved.';
   trashSelected.textContent =
     selection.size > 1000
       ? 'Select at most 1000 at a time'
@@ -246,9 +308,11 @@ function updateSelectionControls(busy = scanning || trashView.busy): void {
   )) {
     const plugin = visible[Number(checkbox.dataset.selectIndex)];
     checkbox.checked = Boolean(plugin && selection.has(plugin.id));
-    checkbox.disabled = busy;
+    checkbox.disabled = selectionDisabled;
     checkbox.closest('tr')?.classList.toggle('is-checked', checkbox.checked);
   }
+  const moveButton = element<HTMLButtonElement>('#move-plugin-trash');
+  if (moveButton) moveButton.disabled = moveDisabled;
 }
 
 function elapsedScanTime(): string {
@@ -268,7 +332,9 @@ function renderScanProgress(announce = false): void {
     size: 'Measuring bundle size',
     complete: 'Scan complete',
   };
-  progressLabel.textContent = labels[phase];
+  progressLabel.textContent = backgroundScan
+    ? `Background update · ${labels[phase]}`
+    : labels[phase];
   progressElapsed.textContent = `${elapsed} elapsed`;
   progressCount.textContent = !update
     ? 'Waiting for scanner…'
@@ -299,7 +365,7 @@ function renderScanProgress(announce = false): void {
 
   // Keep the visual details current, but do not flood screen readers per plugin.
   if (announce)
-    scanStatus.textContent = `${labels[phase]} · ${progressCount.textContent} · ${elapsed}`;
+    scanStatus.textContent = `${backgroundScan ? 'Background update · ' : ''}${labels[phase]} · ${progressCount.textContent} · ${elapsed}`;
 }
 
 function receiveScanProgress(progress: InventoryScanProgress): void {
@@ -311,7 +377,7 @@ function receiveScanProgress(progress: InventoryScanProgress): void {
 function row(plugin: PluginInstallation, index: number): string {
   const name = escapeHtml(plugin.name);
   return `<tr class="plugin-row${plugin.id === selectedId ? ' selected' : ''}${selection.has(plugin.id) ? ' is-checked' : ''}">
-    <td class="selection-cell"><input class="plugin-select" type="checkbox" data-select-index="${index}" aria-label="Select ${name} (${escapeHtml(plugin.format)})" ${selection.has(plugin.id) ? 'checked' : ''} ${scanning || trashView.busy ? 'disabled' : ''} /></td>
+    <td class="selection-cell"><input class="plugin-select" type="checkbox" data-select-index="${index}" aria-label="Select ${name} (${escapeHtml(plugin.format)})" ${selection.has(plugin.id) ? 'checked' : ''} ${!canSelectInventory() ? 'disabled' : ''} /></td>
     <td><button class="plugin-name" type="button" data-index="${index}" aria-label="Inspect ${name}" aria-expanded="${plugin.id === selectedId}" aria-controls="plugin-details">${pluginIcon(plugin)}<span class="plugin-label"><strong>${name}</strong><small>${escapeHtml(plugin.vendor ?? plugin.bundleIdentifier ?? 'Maker not available')}</small></span></button></td>
     <td><span class="format-tag">${escapeHtml(plugin.format)}</span></td>
     <td class="mono muted" title="${escapeHtml(plugin.version ?? 'Not available')}">${escapeHtml(plugin.version ?? '—')}</td>
@@ -354,7 +420,7 @@ function closeDetails(restoreFocus = false): void {
   }
 }
 
-function showDetails(plugin: PluginInstallation): void {
+function showDetails(plugin: PluginInstallation, focus = true): void {
   selectedId = plugin.id;
   render();
   detailsPanel.hidden = false;
@@ -366,16 +432,18 @@ function showDetails(plugin: PluginInstallation): void {
     <dl>${detail('Version', plugin.version ?? 'Not available')}${detail('Architecture', plugin.architecture === 'Unknown' ? 'Not identified' : plugin.architecture)}${detail('Date added (disk)', formatAddedDate(plugin.addedAt))}${detail('Location', plugin.scope)}${detail('Apparent size', formatBytes(plugin.apparentSizeBytes))}${detail('Signature', plugin.signed === null ? 'Not verified' : plugin.signed ? 'Signed' : 'Unsigned')}</dl>
     <div class="details-path"><h3 class="section-label">Bundle identifier</h3><code>${escapeHtml(plugin.bundleIdentifier ?? 'Not available')}</code><h3 class="section-label">Installed at</h3><code>${escapeHtml(plugin.path)}</code></div>
     <p class="details-note">Static bundle metadata only. Date added is the filesystem creation date; copying or replacing a bundle may change it. Compatibility and code signing are not validated by this scan.</p>
-    <div class="details-actions"><button id="move-plugin-trash" class="danger-button file-action" type="button" ${scanning || trashView.busy ? 'disabled' : ''}>Move to internal Trash…</button><p>Close your DAW first. Only this installation is moved; presets and licenses are not removed. You can restore it until Trash is emptied.</p></div>
+    <div class="details-actions"><button id="move-plugin-trash" class="danger-button file-action" type="button" ${scanning || trashView.busy || !canMoveInventory() ? 'disabled' : ''}>Move to internal Trash…</button><p>${inventory?.fromCache ? 'Saved inventory is read-only. Choose Rescan before moving plugins.' : 'Close your DAW first. Only this installation is moved; presets and licenses are not removed. You can restore it until Trash is emptied.'}</p></div>
   `;
   element<HTMLButtonElement>('#move-plugin-trash').addEventListener(
     'click',
-    () => void trashView.move(plugin),
+    () => {
+      if (canMoveInventory()) void trashView.move(plugin);
+    },
   );
   element<HTMLButtonElement>('#close-details').addEventListener('click', () =>
     closeDetails(true),
   );
-  element<HTMLButtonElement>('#close-details').focus();
+  if (focus) element<HTMLButtonElement>('#close-details').focus();
 }
 
 function render(): void {
@@ -451,14 +519,65 @@ function render(): void {
     .map((warning) => `<li>${escapeHtml(warning)}</li>`)
     .join('');
   if (!scanning && lastScan) {
-    scanStatus.textContent = `Scanned at ${lastScan.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · ${inventory.scannedRoots.length} folder${inventory.scannedRoots.length === 1 ? '' : 's'} · ${lastScanDuration}`;
+    scanStatus.textContent = inventory.fromCache
+      ? `Saved scan · ${lastScan.toLocaleString()} · Rescan before moving plugins`
+      : `Scanned at ${lastScan.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · ${inventory.scannedRoots.length} folder${inventory.scannedRoots.length === 1 ? '' : 's'}${lastScanDuration ? ` · ${lastScanDuration}` : ''}`;
   }
 }
 
-async function scan(): Promise<void> {
-  if (scanning || trashView.busy) return;
+async function restoreInventorySession(): Promise<void> {
+  scanButton.disabled = true;
+  scanStatus.textContent = 'Restoring saved inventory…';
+  await restoreThenRefreshInventory({
+    load: () =>
+      window.pluginManager?.loadInventorySession?.() ?? Promise.resolve(null),
+    restore: (saved) => {
+      if (disposed) return;
+      if (saved) {
+        inventory = saved;
+        // Never restore checked rows from an earlier application session.
+        selection.clear();
+        lastScan = saved.scannedAt ? new Date(saved.scannedAt) : null;
+        scanButton.querySelector('span')!.textContent = 'Rescan';
+      }
+      loadingSession = false;
+      scanButton.disabled = scanning || trashView.busy;
+      if (!inventory) scanStatus.textContent = 'Read-only inventory';
+      setFormat(filters.format);
+      updateSelectionControls();
+    },
+    afterRestore: () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+    refresh: async () => {
+      if (disposed || scanHasStarted || !window.pluginManager?.scanInventory)
+        return;
+      startupRefreshPending = true;
+      await startStartupRefresh();
+    },
+  });
+}
+
+async function startStartupRefresh(): Promise<void> {
+  if (
+    disposed ||
+    !startupRefreshPending ||
+    scanHasStarted ||
+    loadingSession ||
+    trashView.busy
+  )
+    return;
+  await scan(true);
+}
+
+async function scan(inBackground = false): Promise<void> {
+  if (scanning || loadingSession || trashView.busy) return;
+  scanHasStarted = true;
+  startupRefreshPending = false;
   scanning = true;
-  updateSelectionControls(true);
+  backgroundScan = inBackground;
+  updateSelectionControls(!inBackground);
   for (const button of document.querySelectorAll<HTMLButtonElement>(
     '.file-action',
   ))
@@ -474,7 +593,9 @@ async function scan(): Promise<void> {
   scanButton.disabled = true;
   statusAction.disabled = true;
   scanButton.classList.add('is-scanning');
-  scanButton.querySelector('span')!.textContent = 'Scanning…';
+  scanButton.querySelector('span')!.textContent = inBackground
+    ? 'Updating…'
+    : 'Scanning…';
   element('.inventory-body').setAttribute('aria-busy', 'true');
   errorNotice.hidden = true;
   if (!inventory)
@@ -489,11 +610,26 @@ async function scan(): Promise<void> {
     if (!window.pluginManager)
       throw new Error('Scanning is available in the desktop app.');
     inventory = await window.pluginManager.scanInventory(receiveScanProgress);
-    selection.clear();
-    lastScan = new Date();
+    if (inBackground)
+      selection.retainVisible(
+        inventory.installations.map((plugin) => plugin.id),
+      );
+    else selection.clear();
+    lastScan = inventory.scannedAt ? new Date(inventory.scannedAt) : new Date();
     lastScanDuration = elapsedScanTime();
-    selectedId = null;
-    detailsPanel.hidden = true;
+    const inspected =
+      inBackground && selectedId
+        ? visiblePlugins().find((plugin) => plugin.id === selectedId)
+        : null;
+    if (inspected) showDetails(inspected, false);
+    else {
+      selectedId = null;
+      detailsPanel.hidden = true;
+    }
+    if (inventory.cacheWarning) {
+      errorNotice.textContent = inventory.cacheWarning;
+      errorNotice.hidden = false;
+    }
   } catch (error) {
     errorNotice.textContent = `Scan failed. ${error instanceof Error ? error.message : 'Please try again.'}${inventory ? ' Your previous inventory is still shown.' : ''}`;
     errorNotice.hidden = false;
@@ -508,6 +644,7 @@ async function scan(): Promise<void> {
     progressTimer = undefined;
     progressPanel.hidden = true;
     scanning = false;
+    backgroundScan = false;
     updateSelectionControls();
     for (const button of document.querySelectorAll<HTMLButtonElement>(
       '.file-action',
@@ -528,7 +665,7 @@ async function scan(): Promise<void> {
 
 scanButton.addEventListener('click', () => void scan());
 selectAll.addEventListener('change', () => {
-  if (scanning || trashView.busy) return;
+  if (!canSelectInventory()) return;
   selection.selectVisible(
     visiblePlugins().map((plugin) => plugin.id),
     selectAll.checked,
@@ -536,14 +673,14 @@ selectAll.addEventListener('change', () => {
   updateSelectionControls();
 });
 clearSelection.addEventListener('click', () => {
-  if (!scanning && !trashView.busy) {
+  if (canSelectInventory()) {
     selection.clear();
     updateSelectionControls();
     selectAll.focus();
   }
 });
 trashSelected.addEventListener('click', async () => {
-  if (scanning || trashView.busy) return;
+  if (scanning || trashView.busy || !canMoveInventory()) return;
   const plugins = visiblePlugins().filter((plugin) => selection.has(plugin.id));
   if (!plugins.length || plugins.length > 1000) return;
   await trashView.moveMany(plugins);
@@ -556,7 +693,7 @@ pluginList.addEventListener('change', (event) => {
   if (
     !(checkbox instanceof HTMLInputElement) ||
     !checkbox.classList.contains('plugin-select') ||
-    scanning ||
+    !canSelectInventory() ||
     trashView.busy
   )
     return;
@@ -585,6 +722,7 @@ statusAction.addEventListener('click', () => {
 function setFormat(format: InventoryFilters['format']): void {
   if (!trashView.leave()) return;
   filters.format = format;
+  saveViewPreferences();
   for (const button of document.querySelectorAll<HTMLButtonElement>(
     '[data-format]',
   )) {
@@ -617,22 +755,26 @@ document
   });
 searchInput.addEventListener('input', () => {
   filters.search = searchInput.value;
+  saveViewPreferences();
   render();
 });
 scopeFilter.addEventListener('change', () => {
   filters.scope = scopeFilter.value as InventoryFilters['scope'];
+  saveViewPreferences();
   render();
 });
 dateFilter.addEventListener('change', () => {
   filters.dateAdded = dateFilter.value as InventoryFilters['dateAdded'];
   element('#date-range').hidden = dateFilter.value !== 'custom';
   element('#date-range-error').hidden = true;
+  saveViewPreferences();
   render();
 });
 for (const input of [addedFrom, addedTo])
   input.addEventListener('change', () => {
     filters.addedFrom = addedFrom.value;
     filters.addedTo = addedTo.value;
+    saveViewPreferences();
     render();
   });
 document
@@ -645,6 +787,7 @@ document
           ? 'descending'
           : 'ascending';
       filters.sort = column;
+      saveViewPreferences();
       render();
     });
   });
@@ -697,8 +840,11 @@ element('#app').addEventListener(
   true,
 );
 
+void restoreInventorySession();
+
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {
+    disposed = true;
     scanning = false;
     clearInterval(progressTimer);
     trashView.dispose();

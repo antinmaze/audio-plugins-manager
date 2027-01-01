@@ -171,6 +171,7 @@ export class TrashView {
     const elapsed = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
     const labels: Record<TrashProgress['phase'], string> = {
       preparing: 'Checking files',
+      authorizing: 'Waiting for macOS administrator authorization',
       moving: 'Moving bundle to internal Trash',
       restoring: 'Restoring original location',
       deleting: 'Permanently deleting stored bundles',
@@ -181,9 +182,13 @@ export class TrashView {
       ? labels[update.phase]
       : `${this.operation} — waiting for confirmation`;
     find('#operation-detail').textContent =
-      `${update?.currentName ?? (update ? 'Processing confirmed selection' : 'No unconfirmed changes')} · ${elapsed} elapsed`;
+      `${update?.currentName ?? (update ? 'Processing confirmed selection' : 'No unconfirmed changes')}${update?.phase === 'authorizing' ? ' · Enter credentials only in the macOS system dialog, or cancel there.' : ''} · ${elapsed} elapsed`;
     const bar = find<HTMLProgressElement>('#operation-progress-bar');
-    if (!update || (update.total <= 1 && update.phase !== 'complete'))
+    if (
+      !update ||
+      update.phase === 'authorizing' ||
+      (update.total <= 1 && update.phase !== 'complete')
+    )
       bar.removeAttribute('value');
     else {
       bar.max = Math.max(1, update.total);
@@ -241,9 +246,12 @@ export class TrashView {
           this.hooks.inventoryChanged(plugin, 'move');
         const problems = find('#operation-failures');
         problems.textContent = [
-          ...batch.failures.map(
-            (failure) => `${failure.name}: ${failure.error}`,
-          ),
+          ...batch.failures.map((failure) => {
+            const delimiter = failure.id.indexOf(':');
+            const format = delimiter > 0 ? failure.id.slice(0, delimiter) : '';
+            const path = delimiter > 0 ? failure.id.slice(delimiter + 1) : '';
+            return `${failure.name}${format ? ` (${format})` : ''}${path ? `\n${path}` : ''}\n${failure.error}`;
+          }),
           ...(batch.refreshError ? [batch.refreshError] : []),
           ...(batch.summary?.warnings ?? []),
         ].join('\n');

@@ -1,7 +1,7 @@
 {
   "name": "audio-plugins-manager",
   "productName": "AudioPlugins Manager",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Safely inspect and manage audio plugins on macOS.",
   "keywords": [
@@ -30,7 +30,7 @@
     "lint:fix": "oxlint --fix && oxfmt --write",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:security": "vitest run tests/electron-security.test.ts tests/renderer-policy.test.ts tests/renderer-protocol.test.ts tests/macos-signing.test.ts tests/owasp-inputs.test.ts tests/trash-ipc.test.ts tests/trash-batch-ipc.test.ts tests/preload.test.ts tests/plugin-trash.test.ts tests/trash-batch.test.ts tests/icon-resource.test.ts tests/bundle-icon.test.ts tests/bundle-metadata.test.ts tests/bundle-architecture.test.ts tests/scan-worker.test.ts tests/scanner.test.ts tests/window-loading.test.ts tests/package-files.test.ts tests/release-assets.test.ts tests/inventory-view.test.ts tests/plugin-icons.test.ts",
+    "test:security": "vitest run tests/application-branding.test.ts tests/electron-security.test.ts tests/renderer-policy.test.ts tests/renderer-protocol.test.ts tests/macos-signing.test.ts tests/owasp-inputs.test.ts tests/privileged-native.test.ts tests/privileged-operations.test.ts tests/privileged-trash.test.ts tests/inventory-session.test.ts tests/inventory-preferences.test.ts tests/inventory-startup.test.ts tests/plugin-selection.test.ts tests/trash-ipc.test.ts tests/trash-batch-ipc.test.ts tests/preload.test.ts tests/plugin-trash.test.ts tests/trash-batch.test.ts tests/icon-resource.test.ts tests/bundle-icon.test.ts tests/bundle-metadata.test.ts tests/bundle-architecture.test.ts tests/scan-worker.test.ts tests/scanner.test.ts tests/window-loading.test.ts tests/package-files.test.ts tests/release-assets.test.ts tests/inventory-view.test.ts tests/plugin-icons.test.ts",
     "audit:security:runtime": "node scripts/audit-electron-security.mjs",
     "test:security:runtime": "node scripts/audit-electron-security.mjs --enforce",
     "test:watch": "vitest"

@@ -5,7 +5,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // Diagnostic by default; --enforce fails on findings in these selected controls.
-// No scans, valid mutation IDs, hardware requests, external servers or bundle edits.
+// No explicit scan requests, valid mutation IDs, hardware requests or bundle edits.
+// The application itself may automatically refresh its inventory read-only.
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'out', 'security-audit');
 const enforce = process.argv.includes('--enforce');
@@ -180,6 +181,7 @@ try {
   const expectedApi = [
     'emptyTrash',
     'listTrash',
+    'loadInventorySession',
     'moveManyToTrash',
     'moveToTrash',
     'restoreFromTrash',
@@ -301,7 +303,7 @@ try {
     results,
     limitations: [
       'Not an OWASP certification or full ASVS assessment.',
-      'No cryptanalysis, signature/integrity bypass testing, external targets, plugin scans, valid mutation IDs or device capture.',
+      'No cryptanalysis, signature/integrity bypass testing, external targets, explicit scan requests, valid mutation IDs or device capture. The app may automatically refresh inventory read-only.',
       'The diagnostic requires a separately built app; source changes require rebuilding it.',
       enforce
         ? 'Enforced mode fails on findings in these selected controls only; not a full security verdict.'

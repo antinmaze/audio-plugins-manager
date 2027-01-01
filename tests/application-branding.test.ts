@@ -49,7 +49,42 @@ describe('application branding', () => {
       },
     });
     expect((await fs.stat(userData)).isDirectory()).toBe(true);
+    expect((await fs.stat(userData)).mode & 0o777).toBe(0o700);
     expect(userData).toBe(path.join(directory, 'Audio Plugin Manager'));
+  });
+
+  it('privatizes a verified existing profile without changing its vault or payload permissions', async () => {
+    const profile = path.join(directory, 'Audio Plugin Manager');
+    const payload = path.join(profile, 'PluginTrash', 'payload');
+    await fs.mkdir(payload, { recursive: true });
+    await fs.chmod(profile, 0o755);
+    await fs.chmod(payload, 0o755);
+    await fs.writeFile(path.join(payload, 'sentinel'), 'preserved');
+    configureApplicationIdentity({
+      getPath: () => directory,
+      setName: () => {},
+      setPath: () => {},
+    });
+    expect((await fs.lstat(profile)).mode & 0o777).toBe(0o700);
+    expect((await fs.lstat(payload)).mode & 0o777).toBe(0o755);
+    expect(await fs.readFile(path.join(payload, 'sentinel'), 'utf8')).toBe(
+      'preserved',
+    );
+  });
+
+  it('rejects a symlinked legacy profile without changing its target', async () => {
+    const outside = path.join(directory, 'outside');
+    await fs.mkdir(outside, { mode: 0o755 });
+    await fs.chmod(outside, 0o755);
+    await fs.symlink(outside, path.join(directory, 'Audio Plugin Manager'));
+    expect(() =>
+      configureApplicationIdentity({
+        getPath: () => directory,
+        setName: () => {},
+        setPath: () => {},
+      }),
+    ).toThrow();
+    expect((await fs.stat(outside)).mode & 0o777).toBe(0o755);
   });
 
   it('uses AudioPlugins in the macOS application menu and keeps native actions', () => {

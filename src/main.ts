@@ -13,7 +13,9 @@ import started from 'electron-squirrel-startup';
 import { scanInstalledPlugins, scanRoots } from './main/inventory/scanner';
 import { readBundleIcon } from './main/inventory/bundle-icon';
 import { scanRootInWorker } from './main/inventory/scan-worker';
+import { InventorySession } from './main/inventory/inventory-session';
 import { PluginTrash } from './main/trash/plugin-trash';
+import { MacOSPrivilegedOperations } from './main/trash/privileged-operations';
 import { loadInterface } from './main/window-loading';
 import {
   configureApplicationIdentity,
@@ -43,11 +45,34 @@ app.on('second-instance', () => {
   window?.focus();
 });
 
+const privilegedOperations =
+  process.platform === 'darwin' &&
+  typeof AUDIOPLUGINS_PRIVILEGED_HELPER_BASE64 !== 'undefined' &&
+  AUDIOPLUGINS_PRIVILEGED_HELPER_BASE64
+    ? new MacOSPrivilegedOperations(AUDIOPLUGINS_PRIVILEGED_HELPER_BASE64)
+    : undefined;
 const trash = new PluginTrash(
   path.join(app.getPath('userData'), 'PluginTrash'),
   scanRoots,
+  ...(privilegedOperations ? ([privilegedOperations] as const) : []),
+);
+const inventorySession = new InventorySession(
+  app.getPath('userData'),
+  scanRoots,
 );
 let operationBusy = false;
+
+async function updateSavedInventory(
+  action: () => Promise<void>,
+): Promise<void> {
+  try {
+    await action();
+  } catch {
+    // A completed filesystem mutation must never be reported as failed because
+    // its optional display cache could not be updated.
+    await inventorySession.invalidate().catch(() => undefined);
+  }
+}
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -101,7 +126,9 @@ async function confirmOperation(
   const result = await dialog.showMessageBox(window, {
     type: 'warning',
     message,
-    detail,
+    detail: privilegedOperations
+      ? `${detail}\n\nIf normal permissions are insufficient, macOS may ask for administrator authorization for this operation. Enter credentials only in the macOS system dialog, or cancel there.`
+      : detail,
     buttons: ['Cancel', action],
     defaultId: 0,
     cancelId: 0,
@@ -187,8 +214,14 @@ ipcMain.handle('inventory:scan', async (event, requestId: unknown) => {
       },
     });
     await trash.registerInventory(inventory.installations);
-    return inventory;
+    return inventorySession.recordScan(inventory);
   });
+});
+
+ipcMain.handle('inventory:load-session', async (event) => {
+  authorize(event);
+  // Loading history is display-only: do not register cached inode candidates.
+  return withOperation(() => inventorySession.load());
 });
 
 ipcMain.handle('trash:list', async (event) => {
@@ -233,10 +266,20 @@ ipcMain.handle(
         ))
       )
         return null;
-      return trash.moveMany(uniqueIds, (progress) => {
-        if (!event.sender.isDestroyed())
-          event.sender.send('trash:progress', { requestId, progress });
-      });
+      let result;
+      try {
+        result = await trash.moveMany(uniqueIds, (progress) => {
+          if (!event.sender.isDestroyed())
+            event.sender.send('trash:progress', { requestId, progress });
+        });
+      } catch (error) {
+        await inventorySession.invalidate().catch(() => undefined);
+        throw error;
+      }
+      await updateSavedInventory(() =>
+        inventorySession.remove(result.moved.map((plugin) => plugin.id)),
+      );
+      return result;
     });
   },
 );
@@ -274,7 +317,18 @@ for (const channel of ['trash:move', 'trash:restore', 'trash:empty'] as const) {
             ))
           )
             return null;
-          return { summary: await trash.move(id as string, progress), plugin };
+          let summary;
+          try {
+            summary = await trash.move(id as string, progress);
+          } catch (error) {
+            // The service may fail during its final refresh after a rename.
+            await inventorySession.invalidate();
+            throw error;
+          }
+          await updateSavedInventory(() =>
+            inventorySession.remove([plugin.id]),
+          );
+          return { summary, plugin };
         }
         const summary = await trash.list();
         if (channel === 'trash:restore') {
@@ -292,7 +346,17 @@ for (const channel of ['trash:move', 'trash:restore', 'trash:empty'] as const) {
             ))
           )
             return null;
-          return trash.restore(id as string, progress);
+          let result;
+          try {
+            result = await trash.restore(id as string, progress);
+          } catch (error) {
+            await inventorySession.invalidate();
+            throw error;
+          }
+          await updateSavedInventory(() =>
+            inventorySession.restore(result.plugin),
+          );
+          return result;
         }
         const ids = summary.entries
           .filter((entry) => entry.status !== 'attention')

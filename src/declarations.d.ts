@@ -5,6 +5,7 @@ declare module '*.css';
 import type { PluginManagerAPI } from './shared/plugin';
 
 declare global {
+  const AUDIOPLUGINS_PRIVILEGED_HELPER_BASE64: string;
   interface Window {
     pluginManager: PluginManagerAPI;
   }

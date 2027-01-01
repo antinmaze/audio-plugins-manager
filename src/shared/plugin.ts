@@ -53,6 +53,9 @@ export interface InventorySummary {
   scannedRoots: string[];
   installations: PluginInstallation[];
   warnings: string[];
+  scannedAt?: string;
+  fromCache?: boolean;
+  cacheWarning?: string;
 }
 
 export interface InventoryScanProgress {
@@ -72,6 +75,7 @@ export interface InventoryProgressEvent {
 }
 
 export interface PluginManagerAPI {
+  loadInventorySession(): Promise<InventorySummary | null>;
   scanInventory(
     onProgress?: (progress: InventoryScanProgress) => void,
   ): Promise<InventorySummary>;
